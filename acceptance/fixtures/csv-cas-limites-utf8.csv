@@ -1,0 +1,7 @@
+sep=;
+Code;Libellé;Montant;Commentaire
+01000;"Café ""Le Zinc""";1 234,56;"ligne 1
+ligne 2"
+06000;Crème;12,5;
+75008;Été;-45,00;trop;de;champs
+13001;Noël
