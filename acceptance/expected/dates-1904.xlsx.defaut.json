@@ -1,0 +1,80 @@
+{
+  "fixture": "dates-1904.xlsx",
+  "sheet": "Dates1904",
+  "headerRow": 1,
+  "dataLocale": "en-US",
+  "rules": {
+    "trimEdges": true,
+    "removeEmptyRows": true,
+    "removeEmptyColumns": true,
+    "protectCodes": true,
+    "removeDuplicates": false,
+    "harmonizeHeaders": false,
+    "collapseInnerSpaces": false,
+    "replaceInnerLineBreaks": false,
+    "convertNumbers": false,
+    "convertDates": false
+  },
+  "choices": {},
+  "profileRows": 2,
+  "profile": {
+    "Ref": {
+      "kind": "text"
+    },
+    "Date": {
+      "kind": "date",
+      "date1904": true
+    }
+  },
+  "output": {
+    "columns": [
+      "Ref",
+      "Date"
+    ],
+    "rows": [
+      {
+        "sourceRow": 2,
+        "cells": [
+          {
+            "t": "s",
+            "v": "D1"
+          },
+          {
+            "t": "d",
+            "v": "2025-04-03"
+          }
+        ]
+      },
+      {
+        "sourceRow": 3,
+        "cells": [
+          {
+            "t": "s",
+            "v": "D2"
+          },
+          {
+            "t": "d",
+            "v": "1904-01-01"
+          }
+        ]
+      }
+    ]
+  },
+  "removedRows": [],
+  "counters": {
+    "emptyRowsRemoved": 0,
+    "emptyColumnsRemoved": 0,
+    "cellsTrimmed": 0,
+    "codesRecomposed": 0,
+    "duplicatesFound": 0,
+    "duplicatesRemoved": 0,
+    "duplicatesCreatedByCleaning": 0,
+    "headersRenamed": 0,
+    "cellsCollapsed": 0,
+    "lineBreaksReplaced": 0,
+    "numbersConverted": 0,
+    "datesConverted": 0
+  },
+  "flags": [],
+  "mustMatchPowerQuery": true
+}
