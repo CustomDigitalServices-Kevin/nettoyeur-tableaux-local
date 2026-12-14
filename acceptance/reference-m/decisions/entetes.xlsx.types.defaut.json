@@ -1,0 +1,49 @@
+{
+  "fixture": "entetes.xlsx",
+  "expected": "entetes.xlsx.types.defaut.json",
+  "language": "fr",
+  "decisions": {
+    "Source": "xlsx",
+    "Sheet": "Typés",
+    "Delimiter": null,
+    "Encoding": null,
+    "FieldCount": null,
+    "RowsBeforeHeader": 0,
+    "OriginalHeader": [
+      2024,
+      {
+        "$date": "2025-01-01"
+      },
+      "Total"
+    ],
+    "ColumnNames": [
+      "2024",
+      "01/01/2025",
+      "Total"
+    ],
+    "TrimEdges": true,
+    "ReplaceLineBreaks": false,
+    "CollapseSpaces": false,
+    "Codes": [],
+    "RemoveEmptyRows": true,
+    "EmptyColumns": [],
+    "RemoveDuplicates": false,
+    "Culture": "fr-FR",
+    "Numbers": [],
+    "Dates": [],
+    "Types": [
+      {
+        "Column": "2024",
+        "Type": "number"
+      },
+      {
+        "Column": "01/01/2025",
+        "Type": "number"
+      },
+      {
+        "Column": "Total",
+        "Type": "number"
+      }
+    ]
+  }
+}
