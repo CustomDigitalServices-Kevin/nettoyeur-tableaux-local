@@ -1,0 +1,151 @@
+{
+  "fixture": "doublons.xlsx",
+  "sheet": "Doublons",
+  "headerRow": 1,
+  "dataLocale": "fr-FR",
+  "rules": {
+    "trimEdges": true,
+    "removeEmptyRows": true,
+    "removeEmptyColumns": true,
+    "protectCodes": true,
+    "removeDuplicates": true,
+    "harmonizeHeaders": true,
+    "collapseInnerSpaces": true,
+    "replaceInnerLineBreaks": true,
+    "convertNumbers": true,
+    "convertDates": true
+  },
+  "choices": {
+    "numberColumns": [
+      "Montant"
+    ]
+  },
+  "profileRows": 4,
+  "profile": {
+    "Nom": {
+      "kind": "text"
+    },
+    "Code postal": {
+      "kind": "code",
+      "because": [
+        "leadingZero",
+        "zeroPadFormat(5)",
+        "headerKeyword"
+      ]
+    },
+    "Montant": {
+      "kind": "numberText",
+      "locale": "fr-FR"
+    }
+  },
+  "output": {
+    "columns": [
+      "Nom",
+      "Code postal",
+      "Montant"
+    ],
+    "rows": [
+      {
+        "sourceRow": 2,
+        "cells": [
+          {
+            "t": "s",
+            "v": "Dupont"
+          },
+          {
+            "t": "s",
+            "v": "01000"
+          },
+          {
+            "t": "n",
+            "v": 12.5
+          }
+        ]
+      },
+      {
+        "sourceRow": 4,
+        "cells": [
+          {
+            "t": "s",
+            "v": "Martin"
+          },
+          {
+            "t": "s",
+            "v": "06000"
+          },
+          {
+            "t": "n",
+            "v": 7
+          }
+        ]
+      },
+      {
+        "sourceRow": 6,
+        "cells": [
+          {
+            "t": "s",
+            "v": "Durand"
+          },
+          {
+            "t": "s",
+            "v": "13001"
+          },
+          {
+            "t": "n",
+            "v": 12.5
+          }
+        ]
+      },
+      {
+        "sourceRow": 7,
+        "cells": [
+          {
+            "t": "s",
+            "v": "Durand"
+          },
+          {
+            "t": "s",
+            "v": "13001"
+          },
+          {
+            "t": "n",
+            "v": 12.5
+          }
+        ]
+      }
+    ]
+  },
+  "removedRows": [
+    {
+      "sourceRow": 3,
+      "reason": "duplicate",
+      "duplicateOf": 2
+    },
+    {
+      "sourceRow": 5,
+      "reason": "duplicate",
+      "duplicateOf": 4
+    }
+  ],
+  "counters": {
+    "emptyRowsRemoved": 0,
+    "emptyColumnsRemoved": 0,
+    "cellsTrimmed": 1,
+    "codesRecomposed": 1,
+    "duplicatesFound": 2,
+    "duplicatesRemoved": 2,
+    "duplicatesCreatedByCleaning": 2,
+    "headersRenamed": 0,
+    "cellsCollapsed": 0,
+    "lineBreaksReplaced": 0,
+    "numbersConverted": 4,
+    "datesConverted": 0
+  },
+  "flags": [
+    {
+      "column": "Code postal",
+      "flag": "codeColumn"
+    }
+  ],
+  "mustMatchPowerQuery": true
+}
