@@ -1,0 +1,353 @@
+{
+  "fixture": "identifiants.xlsx",
+  "sheet": "Identifiants",
+  "headerRow": 1,
+  "dataLocale": "fr-FR",
+  "rules": {
+    "trimEdges": true,
+    "removeEmptyRows": true,
+    "removeEmptyColumns": true,
+    "protectCodes": true,
+    "removeDuplicates": true,
+    "harmonizeHeaders": true,
+    "collapseInnerSpaces": true,
+    "replaceInnerLineBreaks": true,
+    "convertNumbers": true,
+    "convertDates": true
+  },
+  "choices": {},
+  "profileRows": 4,
+  "profile": {
+    "SIRET num": {
+      "kind": "code",
+      "because": [
+        "digits>=12"
+      ]
+    },
+    "EAN13": {
+      "kind": "code",
+      "because": [
+        "digits>=12"
+      ]
+    },
+    "IBAN": {
+      "kind": "text"
+    },
+    "Téléphone": {
+      "kind": "code",
+      "because": [
+        "plusDigits",
+        "leadingZero"
+      ]
+    },
+    "Long tronqué": {
+      "kind": "number",
+      "note": "9876543210987654 dépasse 2^53 : colonne laissée en nombres"
+    },
+    "Réf sci": {
+      "kind": "text"
+    },
+    "Code postal num": {
+      "kind": "number"
+    },
+    "Quantité": {
+      "kind": "number"
+    },
+    "Code site": {
+      "kind": "code",
+      "because": [
+        "zeroPadFormat(5)",
+        "zeroPadFormat(6)",
+        "leadingZero",
+        "headerKeyword"
+      ]
+    },
+    "Montant TVA": {
+      "kind": "number"
+    },
+    "Hôtel": {
+      "kind": "number"
+    },
+    "Validé": {
+      "kind": "number"
+    }
+  },
+  "output": {
+    "columns": [
+      "SIRET num",
+      "EAN13",
+      "IBAN",
+      "Téléphone",
+      "Long tronqué",
+      "Réf sci",
+      "Code postal num",
+      "Quantité",
+      "Code site",
+      "Montant TVA",
+      "Hôtel",
+      "Validé"
+    ],
+    "rows": [
+      {
+        "sourceRow": 2,
+        "cells": [
+          {
+            "t": "s",
+            "v": "12345678900011"
+          },
+          {
+            "t": "s",
+            "v": "3017620422003"
+          },
+          {
+            "t": "s",
+            "v": "FR7630006000011234567890189"
+          },
+          {
+            "t": "s",
+            "v": "+33612345678"
+          },
+          {
+            "t": "n",
+            "v": 1234567890123456
+          },
+          {
+            "t": "s",
+            "v": "1E10"
+          },
+          {
+            "t": "n",
+            "v": 75008
+          },
+          {
+            "t": "n",
+            "v": 12
+          },
+          {
+            "t": "s",
+            "v": "06000"
+          },
+          {
+            "t": "n",
+            "v": 20.5
+          },
+          {
+            "t": "n",
+            "v": 1
+          },
+          {
+            "t": "n",
+            "v": 0
+          }
+        ]
+      },
+      {
+        "sourceRow": 3,
+        "cells": [
+          {
+            "t": "s",
+            "v": "98765432100022"
+          },
+          {
+            "t": "s",
+            "v": "4006381333931"
+          },
+          {
+            "t": "s",
+            "v": "DE89370400440532013000"
+          },
+          {
+            "t": "s",
+            "v": "+33493000000"
+          },
+          {
+            "t": "n",
+            "v": 9876543210987654
+          },
+          {
+            "t": "s",
+            "v": "2E05"
+          },
+          {
+            "t": "n",
+            "v": 13001
+          },
+          {
+            "t": "n",
+            "v": 7
+          },
+          {
+            "t": "s",
+            "v": "6000"
+          },
+          {
+            "t": "n",
+            "v": 3
+          },
+          {
+            "t": "n",
+            "v": 2
+          },
+          {
+            "t": "n",
+            "v": 1
+          }
+        ]
+      },
+      {
+        "sourceRow": 4,
+        "cells": [
+          {
+            "t": "s",
+            "v": "11122233300033"
+          },
+          {
+            "t": "s",
+            "v": "5901234123457"
+          },
+          {
+            "t": "s",
+            "v": "GB29NWBK60161331926819"
+          },
+          {
+            "t": "s",
+            "v": "0612345678"
+          },
+          {
+            "t": "n",
+            "v": 1111111111111111
+          },
+          {
+            "t": "s",
+            "v": "3E3"
+          },
+          {
+            "t": "n",
+            "v": 69001
+          },
+          {
+            "t": "n",
+            "v": 1000
+          },
+          {
+            "t": "s",
+            "v": "06000"
+          },
+          {
+            "t": "n",
+            "v": 100
+          },
+          {
+            "t": "n",
+            "v": 3
+          },
+          {
+            "t": "n",
+            "v": 1
+          }
+        ]
+      },
+      {
+        "sourceRow": 5,
+        "cells": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          {
+            "t": "s",
+            "v": "060000"
+          },
+          {
+            "t": "n",
+            "v": 7.25
+          },
+          {
+            "t": "n",
+            "v": 4
+          },
+          {
+            "t": "n",
+            "v": 0
+          }
+        ]
+      }
+    ]
+  },
+  "removedRows": [],
+  "counters": {
+    "emptyRowsRemoved": 0,
+    "emptyColumnsRemoved": 0,
+    "cellsTrimmed": 0,
+    "codesRecomposed": 9,
+    "duplicatesFound": 0,
+    "duplicatesRemoved": 0,
+    "duplicatesCreatedByCleaning": 0,
+    "headersRenamed": 0,
+    "cellsCollapsed": 0,
+    "lineBreaksReplaced": 0,
+    "numbersConverted": 0,
+    "datesConverted": 0
+  },
+  "flags": [
+    {
+      "column": "SIRET num",
+      "flag": "codeColumn"
+    },
+    {
+      "column": "EAN13",
+      "flag": "codeColumn"
+    },
+    {
+      "column": "Téléphone",
+      "flag": "codeColumn"
+    },
+    {
+      "column": "Code site",
+      "flag": "codeColumn"
+    },
+    {
+      "column": "Long tronqué",
+      "flag": "precisionLimited",
+      "cells": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "column": "Code postal num",
+      "flag": "possibleCode"
+    },
+    {
+      "column": "Code site",
+      "flag": "mNotEquivalent",
+      "reason": "codeWidths"
+    }
+  ],
+  "powerQueryOverrides": [
+    {
+      "sourceRow": 2,
+      "column": "Code site",
+      "m": {
+        "t": "s",
+        "v": "6000"
+      },
+      "reason": "codeWidths"
+    },
+    {
+      "sourceRow": 5,
+      "column": "Code site",
+      "m": {
+        "t": "s",
+        "v": "60000"
+      },
+      "reason": "codeWidths"
+    }
+  ],
+  "mustMatchPowerQuery": true
+}
