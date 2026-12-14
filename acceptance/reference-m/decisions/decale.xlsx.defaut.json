@@ -1,0 +1,41 @@
+{
+  "fixture": "decale.xlsx",
+  "expected": "decale.xlsx.defaut.json",
+  "language": "fr",
+  "decisions": {
+    "Source": "xlsx",
+    "Sheet": "Decale",
+    "Delimiter": null,
+    "Encoding": null,
+    "FieldCount": null,
+    "RowsBeforeHeader": 0,
+    "OriginalHeader": [
+      "Code",
+      "Nom"
+    ],
+    "ColumnNames": [
+      "Code",
+      "Nom"
+    ],
+    "TrimEdges": true,
+    "ReplaceLineBreaks": false,
+    "CollapseSpaces": false,
+    "Codes": [],
+    "RemoveEmptyRows": true,
+    "EmptyColumns": [],
+    "RemoveDuplicates": false,
+    "Culture": "fr-FR",
+    "Numbers": [],
+    "Dates": [],
+    "Types": [
+      {
+        "Column": "Code",
+        "Type": "number"
+      },
+      {
+        "Column": "Nom",
+        "Type": "text"
+      }
+    ]
+  }
+}
