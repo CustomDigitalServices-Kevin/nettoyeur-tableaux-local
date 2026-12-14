@@ -1,0 +1,47 @@
+{
+  "fixture": "injection.xlsx",
+  "expected": "injection.xlsx.entetes.json",
+  "language": "fr",
+  "decisions": {
+    "Source": "xlsx",
+    "Sheet": "En-têtes",
+    "Delimiter": null,
+    "Encoding": null,
+    "FieldCount": null,
+    "RowsBeforeHeader": 0,
+    "OriginalHeader": [
+      "a\"b",
+      "tab\tx",
+      "#(lf) littéral"
+    ],
+    "ColumnNames": [
+      "a\"b",
+      "tab\tx",
+      "#(lf) littéral"
+    ],
+    "TrimEdges": true,
+    "ReplaceLineBreaks": false,
+    "CollapseSpaces": false,
+    "Codes": [],
+    "RemoveEmptyRows": true,
+    "EmptyColumns": [],
+    "RemoveDuplicates": false,
+    "Culture": "fr-FR",
+    "Numbers": [],
+    "Dates": [],
+    "Types": [
+      {
+        "Column": "a\"b",
+        "Type": "text"
+      },
+      {
+        "Column": "tab\tx",
+        "Type": "text"
+      },
+      {
+        "Column": "#(lf) littéral",
+        "Type": "text"
+      }
+    ]
+  }
+}
