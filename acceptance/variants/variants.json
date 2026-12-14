@@ -1,0 +1,118 @@
+[
+  {
+    "name": "crm-colonnes-permutees",
+    "case": "export-crm-fictif.xlsx.complet",
+    "original": "export-crm-fictif.xlsx",
+    "fixture": "crm-colonnes-permutees.xlsx",
+    "mustContain": [
+      "La ligne d'en-tête a changé"
+    ]
+  },
+  {
+    "name": "crm-colonne-vide-remplie",
+    "case": "export-crm-fictif.xlsx.complet",
+    "original": "export-crm-fictif.xlsx",
+    "fixture": "crm-colonne-vide-remplie.xlsx",
+    "mustContain": [
+      "Column10",
+      "était vide"
+    ]
+  },
+  {
+    "name": "crm-montant-texte",
+    "case": "export-crm-fictif.xlsx.complet",
+    "original": "export-crm-fictif.xlsx",
+    "fixture": "crm-montant-texte.xlsx",
+    "mustContain": [
+      "Montant HT",
+      "abc",
+      "n'est pas un nombre"
+    ]
+  },
+  {
+    "name": "crm-date-invalide",
+    "case": "export-crm-fictif.xlsx.complet",
+    "original": "export-crm-fictif.xlsx",
+    "fixture": "crm-date-invalide.xlsx",
+    "mustContain": [
+      "Date relance",
+      "31/02/2025"
+    ]
+  },
+  {
+    "name": "crm-code-decimal",
+    "case": "export-crm-fictif.xlsx.complet",
+    "original": "export-crm-fictif.xlsx",
+    "fixture": "crm-code-decimal.xlsx",
+    "mustContain": [
+      "Code postal",
+      "n'est pas un code entier"
+    ]
+  },
+  {
+    "name": "crm-feuille-renommee",
+    "case": "export-crm-fictif.xlsx.complet",
+    "original": "export-crm-fictif.xlsx",
+    "fixture": "crm-feuille-renommee.xlsx",
+    "mustContain": [
+      "Export CRM",
+      "introuvable"
+    ]
+  },
+  {
+    "name": "crm-champ-en-trop",
+    "case": "export-crm-fictif-utf8.csv.complet",
+    "original": "export-crm-fictif-utf8.csv",
+    "fixture": "crm-champ-en-trop.csv",
+    "mustContain": [
+      "plus de 12 champs"
+    ]
+  },
+  {
+    "name": "crm-code-trop-grand",
+    "case": "export-crm-fictif.xlsx.complet",
+    "original": "export-crm-fictif.xlsx",
+    "fixture": "crm-code-trop-grand.xlsx",
+    "mustContain": [
+      "SIRET",
+      "dépasse 9 007 199 254 740 991"
+    ]
+  },
+  {
+    "name": "crm-montant-mal-groupe",
+    "case": "export-crm-fictif.xlsx.complet",
+    "original": "export-crm-fictif.xlsx",
+    "fixture": "crm-montant-mal-groupe.xlsx",
+    "mustContain": [
+      "Montant HT",
+      "« 1 2,5 »",
+      "n'est pas un nombre"
+    ]
+  },
+  {
+    "name": "dates-1904-feuille-renommee",
+    "case": "dates-1904.xlsx.defaut",
+    "original": "dates-1904.xlsx",
+    "fixture": "dates-1904-feuille-renommee.xlsx",
+    "mustContain": [
+      "Sheet \"Dates1904\" not found"
+    ]
+  },
+  {
+    "name": "en-champ-en-trop",
+    "case": "csv-virgule-en.csv.complet",
+    "original": "csv-virgule-en.csv",
+    "fixture": "csv-virgule-en-champ-en-trop.csv",
+    "mustContain": [
+      "Line 5 of the file has more than 5 fields"
+    ]
+  },
+  {
+    "name": "crm-mois-suivant",
+    "case": "export-crm-fictif.xlsx.complet",
+    "original": "export-crm-fictif.xlsx",
+    "fixture": "crm-mois-suivant.xlsx",
+    "mustContain": [],
+    "expected": "crm-mois-suivant.json"
+  }
+]
