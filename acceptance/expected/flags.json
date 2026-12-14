@@ -1,0 +1,20 @@
+{
+  "description": "Liste fermée des signalements (registre tour 2, T2-36). Un oracle ou le moteur qui émet un autre nom échoue au test de conformité. Chaque signalement porte `flag` et `column` (null s'il concerne le fichier).",
+  "flags": {
+    "codeColumn": "émis pour chaque colonne protégée comme code (règle « Protéger les codes » cochée et indice fort : texte ^0\\d+$, nombre au format ^0{2,}$, entier de 12 chiffres ou plus, texte ^\\+\\d+$)",
+    "possibleCode": "colonne de nombres sans indice fort dont l'en-tête contient un mot-clé de code (mot entier, accents et casse ignorés) : suggestion, aucune conversion",
+    "mixedColumn": "colonne de sortie qui mélange nombres et textes ; champs `numbers` et `texts` (cellules non vides)",
+    "conversionBlocked": "conversion demandée (nombres ou dates) refusée pour la colonne entière ; champs `failing` [{sourceRow, value}] et `reason` (invalidNumbers, invalidDates, mixedDateOrders, before1900, precision : texte dont le nombre double ne redonne pas la même valeur décimale, A-NUM-1) ou `note`",
+    "dateOrderChoiceRequired": "colonne de dates en texte avec au moins une valeur ambiguë et sans choix d'ordre ; champ `proposedOrder` (DMY, MDY ou null)",
+    "errorValues": "cellules d'erreur Excel (#N/A, #DIV/0!...) gardées en texte ; champs `count` et `cells` [{sourceRow, value}]",
+    "precisionLimited": "entier de 10^15 ou plus dans une cellule nombre : la valeur peut avoir été arrondie par Excel (15 chiffres significatifs) ; champ `cells` (numéros de ligne source)",
+    "fictitiousDate": "série 60 du calendrier 1900 (29/02/1900, date qui n'existe pas) ; Power Query lit 01/03/1900",
+    "irregularRow": "ligne CSV dont le nombre de champs diffère de la ligne d'en-tête ; champs `sourceRow`, `fields`, `expectedFields`, `confirmed` (conversions suspendues tant que false)",
+    "ansiQuestionMarks": "décodage Windows-1252 : cellules qui contiennent « ? », caractère qu'Excel a pu substituer ; champs `count` et `cells`",
+    "mNotEquivalent": "colonne pour laquelle le script M ne lit pas la source comme l'export ; champ `reason` : codeWidths (largeurs de code différentes dans la colonne), fictitiousDate (série 60 lue 01/03/1900), timeOfDay (heure seule lue 1899-12-31 hh:mm). Les cellules concernées sont listées dans `powerQueryOverrides` de l'oracle",
+    "twoDigitYear": "colonne de dates en texte avec une année sur deux chiffres : jamais convertie ; champ `cells` (numéros de ligne source)",
+    "hiddenRow": "ligne masquée dans le classeur, traitée comme les autres ; champ `sourceRow`",
+    "probableTotalRow": "ligne dont la première cellule texte est « Total » (mot entier, sans accents ni casse) : signalée, jamais supprimée d'office ; champ `sourceRow`",
+    "outsideDimension": "la balise `<dimension>` de la feuille annonce une plage plus petite que les cellules : comme Power Query (mesuré), seule la plage annoncée est lue ; champs `declaredRange`, `cellsRange`, `cellsOutside` ; affiché avant l'export et écrit dans le Journal, avec le conseil de réenregistrer le fichier dans Excel"
+  }
+}
