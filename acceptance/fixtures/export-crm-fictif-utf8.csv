@@ -1,0 +1,12 @@
+﻿Export CRM fictif du 14/12/2026;;;;;;;;;;;
+;;;;;;;;;;;
+ Code client;Nom  ;Code postal;Ville;Date de création;Date relance;Montant HT;SIRET;Téléphone;;Email;Code client
+C-001;Dupont ;01000;Bourg-en-Bresse;25/12/2024;03/04/2025;1 234,56;12345678900011;06 12 34 56 78;;a.dupont@exemple.fr ;X1
+C-002;​Martin;06000;Nice;13/01/2025;05/06/2025;12,5;98765432100022;04 93 00 00 00;;martin@exemple.fr;X2
+C-003;Bernard  Leroy;75008;Paris;01/02/2025;07/08/2025;1 000;11122233300033;01 40 00 00 00;;b.leroy@exemple.fr;X3
+;;;;;;;;;;;
+C-004;Petit;13001;Marseille;30/11/2024;02/03/2025;-45,00;44455566600044;06 98 76 54 32;;petit@exemple.fr;X4
+C-001;Dupont ;01000;Bourg-en-Bresse;25/12/2024;03/04/2025;1 234,56;12345678900011;06 12 34 56 78;;a.dupont@exemple.fr ;X1
+C-005; Moreau ;01100;Oyonnax;15/10/2024;10/11/2025;250,75;77788899900055;04 74 00 00 00;;moreau@exemple.fr;X5
+;;;;;;;;;;;
+C-006;Fournier;97400;Saint-Denis;05/05/2025;06/06/2025;3 500,00;22233344400066;02 62 00 00 00;;fournier@exemple.fr;X6
