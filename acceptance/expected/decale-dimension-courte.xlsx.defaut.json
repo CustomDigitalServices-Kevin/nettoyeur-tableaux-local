@@ -1,0 +1,70 @@
+{
+  "fixture": "decale-dimension-courte.xlsx",
+  "sheet": "Decale",
+  "headerRow": 3,
+  "dataLocale": "fr-FR",
+  "rules": {
+    "trimEdges": true,
+    "removeEmptyRows": true,
+    "removeEmptyColumns": true,
+    "protectCodes": true,
+    "removeDuplicates": false,
+    "harmonizeHeaders": false,
+    "collapseInnerSpaces": false,
+    "replaceInnerLineBreaks": false,
+    "convertNumbers": false,
+    "convertDates": false
+  },
+  "choices": {},
+  "profileRows": 1,
+  "profile": {
+    "Code": {
+      "kind": "number"
+    }
+  },
+  "output": {
+    "columns": [
+      "Code"
+    ],
+    "rows": [
+      {
+        "sourceRow": 4,
+        "cells": [
+          {
+            "t": "n",
+            "v": 1
+          }
+        ]
+      }
+    ]
+  },
+  "removedRows": [],
+  "counters": {
+    "emptyRowsRemoved": 0,
+    "emptyColumnsRemoved": 0,
+    "cellsTrimmed": 0,
+    "codesRecomposed": 0,
+    "duplicatesFound": 0,
+    "duplicatesRemoved": 0,
+    "duplicatesCreatedByCleaning": 0,
+    "headersRenamed": 0,
+    "cellsCollapsed": 0,
+    "lineBreaksReplaced": 0,
+    "numbersConverted": 0,
+    "datesConverted": 0
+  },
+  "flags": [
+    {
+      "column": "Code",
+      "flag": "possibleCode"
+    },
+    {
+      "column": null,
+      "flag": "outsideDimension",
+      "declaredRange": "B3:B4",
+      "cellsRange": "B3:C5",
+      "cellsOutside": 4
+    }
+  ],
+  "mustMatchPowerQuery": true
+}
