@@ -1,0 +1,57 @@
+{
+  "fixture": "entetes.xlsx",
+  "expected": "entetes.xlsx.entetes.defaut.json",
+  "language": "fr",
+  "decisions": {
+    "Source": "xlsx",
+    "Sheet": "Entetes",
+    "Delimiter": null,
+    "Encoding": null,
+    "FieldCount": null,
+    "RowsBeforeHeader": 2,
+    "OriginalHeader": [
+      "Nom",
+      "Nom",
+      null,
+      "Montant",
+      "Notes"
+    ],
+    "ColumnNames": [
+      "Nom",
+      "Nom_1",
+      "Column3",
+      "Montant",
+      "Notes"
+    ],
+    "TrimEdges": true,
+    "ReplaceLineBreaks": false,
+    "CollapseSpaces": false,
+    "Codes": [],
+    "RemoveEmptyRows": true,
+    "EmptyColumns": [
+      "Notes"
+    ],
+    "RemoveDuplicates": false,
+    "Culture": "fr-FR",
+    "Numbers": [],
+    "Dates": [],
+    "Types": [
+      {
+        "Column": "Nom",
+        "Type": "text"
+      },
+      {
+        "Column": "Nom_1",
+        "Type": "text"
+      },
+      {
+        "Column": "Column3",
+        "Type": "text"
+      },
+      {
+        "Column": "Montant",
+        "Type": "number"
+      }
+    ]
+  }
+}
