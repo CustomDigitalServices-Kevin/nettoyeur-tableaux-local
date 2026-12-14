@@ -1,0 +1,154 @@
+{
+  "fixture": "entetes.xlsx",
+  "sheet": "Entetes",
+  "headerRow": 3,
+  "dataLocale": "fr-FR",
+  "rules": {
+    "trimEdges": true,
+    "removeEmptyRows": true,
+    "removeEmptyColumns": true,
+    "protectCodes": true,
+    "removeDuplicates": false,
+    "harmonizeHeaders": false,
+    "collapseInnerSpaces": false,
+    "replaceInnerLineBreaks": false,
+    "convertNumbers": false,
+    "convertDates": false
+  },
+  "choices": {},
+  "profileRows": 4,
+  "profile": {
+    "Nom": {
+      "kind": "text"
+    },
+    "Nom_1": {
+      "kind": "text"
+    },
+    "Column3": {
+      "kind": "text"
+    },
+    "Montant": {
+      "kind": "number"
+    },
+    "Notes": {
+      "kind": "empty"
+    }
+  },
+  "output": {
+    "columns": [
+      "Nom",
+      "Nom_1",
+      "Column3",
+      "Montant"
+    ],
+    "rows": [
+      {
+        "sourceRow": 4,
+        "cells": [
+          {
+            "t": "s",
+            "v": "a"
+          },
+          {
+            "t": "s",
+            "v": "b"
+          },
+          {
+            "t": "s",
+            "v": "c"
+          },
+          {
+            "t": "n",
+            "v": 1
+          }
+        ]
+      },
+      {
+        "sourceRow": 5,
+        "cells": [
+          {
+            "t": "s",
+            "v": "d"
+          },
+          {
+            "t": "s",
+            "v": "e"
+          },
+          {
+            "t": "s",
+            "v": "f"
+          },
+          {
+            "t": "n",
+            "v": 2
+          }
+        ]
+      },
+      {
+        "sourceRow": 6,
+        "cells": [
+          {
+            "t": "s",
+            "v": "g"
+          },
+          {
+            "t": "s",
+            "v": "h"
+          },
+          {
+            "t": "s",
+            "v": "i"
+          },
+          {
+            "t": "n",
+            "v": 3
+          }
+        ]
+      },
+      {
+        "sourceRow": 7,
+        "cells": [
+          {
+            "t": "s",
+            "v": "Total"
+          },
+          null,
+          null,
+          {
+            "t": "n",
+            "v": 6,
+            "z": "0"
+          }
+        ]
+      }
+    ]
+  },
+  "removedRows": [],
+  "counters": {
+    "emptyRowsRemoved": 0,
+    "emptyColumnsRemoved": 1,
+    "cellsTrimmed": 0,
+    "codesRecomposed": 0,
+    "duplicatesFound": 0,
+    "duplicatesRemoved": 0,
+    "duplicatesCreatedByCleaning": 0,
+    "headersRenamed": 0,
+    "cellsCollapsed": 0,
+    "lineBreaksReplaced": 0,
+    "numbersConverted": 0,
+    "datesConverted": 0
+  },
+  "flags": [
+    {
+      "column": null,
+      "flag": "hiddenRow",
+      "sourceRow": 5
+    },
+    {
+      "column": null,
+      "flag": "probableTotalRow",
+      "sourceRow": 7
+    }
+  ],
+  "mustMatchPowerQuery": true
+}
