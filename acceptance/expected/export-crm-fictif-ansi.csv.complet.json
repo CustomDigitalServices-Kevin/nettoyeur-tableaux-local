@@ -1,0 +1,466 @@
+{
+  "fixture": "export-crm-fictif-ansi.csv",
+  "sheet": null,
+  "headerRow": 3,
+  "dataLocale": "fr-FR",
+  "rules": {
+    "trimEdges": true,
+    "removeEmptyRows": true,
+    "removeEmptyColumns": true,
+    "protectCodes": true,
+    "removeDuplicates": true,
+    "harmonizeHeaders": true,
+    "collapseInnerSpaces": true,
+    "replaceInnerLineBreaks": true,
+    "convertNumbers": true,
+    "convertDates": true
+  },
+  "choices": {
+    "dateOrder": {
+      "Date de création": "DMY",
+      "Date relance": "DMY"
+    },
+    "numberColumns": [
+      "Montant HT"
+    ]
+  },
+  "profileRows": 6,
+  "profile": {
+    "Code client": {
+      "kind": "text"
+    },
+    "Nom": {
+      "kind": "text"
+    },
+    "Code postal": {
+      "kind": "code",
+      "because": [
+        "leadingZero",
+        "headerKeyword"
+      ]
+    },
+    "Ville": {
+      "kind": "text"
+    },
+    "Date de création": {
+      "kind": "dateText",
+      "proposedOrder": "DMY",
+      "dmyOnly": 4,
+      "mdyOnly": 0,
+      "ambiguous": 1,
+      "sameInBothOrders": 1,
+      "needsChoice": true
+    },
+    "Date relance": {
+      "kind": "dateText",
+      "proposedOrder": null,
+      "dmyOnly": 0,
+      "mdyOnly": 0,
+      "ambiguous": 5,
+      "sameInBothOrders": 1,
+      "needsChoice": true
+    },
+    "Montant HT": {
+      "kind": "numberText",
+      "locale": "fr-FR"
+    },
+    "SIRET": {
+      "kind": "code",
+      "because": [
+        "digits>=12",
+        "headerKeyword"
+      ]
+    },
+    "Téléphone": {
+      "kind": "text"
+    },
+    "Column10": {
+      "kind": "empty"
+    },
+    "Email": {
+      "kind": "text"
+    },
+    "Code client_1": {
+      "kind": "text"
+    }
+  },
+  "output": {
+    "columns": [
+      "Code client",
+      "Nom",
+      "Code postal",
+      "Ville",
+      "Date de création",
+      "Date relance",
+      "Montant HT",
+      "SIRET",
+      "Téléphone",
+      "Email",
+      "Code client_1"
+    ],
+    "rows": [
+      {
+        "sourceRow": 4,
+        "cells": [
+          {
+            "t": "s",
+            "v": "C-001"
+          },
+          {
+            "t": "s",
+            "v": "Dupont"
+          },
+          {
+            "t": "s",
+            "v": "01000"
+          },
+          {
+            "t": "s",
+            "v": "Bourg-en-Bresse"
+          },
+          {
+            "t": "d",
+            "v": "2024-12-25"
+          },
+          {
+            "t": "d",
+            "v": "2025-04-03"
+          },
+          {
+            "t": "s",
+            "v": "1 234,56"
+          },
+          {
+            "t": "s",
+            "v": "12345678900011"
+          },
+          {
+            "t": "s",
+            "v": "06 12 34 56 78"
+          },
+          {
+            "t": "s",
+            "v": "a.dupont@exemple.fr"
+          },
+          {
+            "t": "s",
+            "v": "X1"
+          }
+        ]
+      },
+      {
+        "sourceRow": 5,
+        "cells": [
+          {
+            "t": "s",
+            "v": "C-002"
+          },
+          {
+            "t": "s",
+            "v": "?Martin"
+          },
+          {
+            "t": "s",
+            "v": "06000"
+          },
+          {
+            "t": "s",
+            "v": "Nice"
+          },
+          {
+            "t": "d",
+            "v": "2025-01-13"
+          },
+          {
+            "t": "d",
+            "v": "2025-06-05"
+          },
+          {
+            "t": "s",
+            "v": "12,5"
+          },
+          {
+            "t": "s",
+            "v": "98765432100022"
+          },
+          {
+            "t": "s",
+            "v": "04 93 00 00 00"
+          },
+          {
+            "t": "s",
+            "v": "martin@exemple.fr"
+          },
+          {
+            "t": "s",
+            "v": "X2"
+          }
+        ]
+      },
+      {
+        "sourceRow": 6,
+        "cells": [
+          {
+            "t": "s",
+            "v": "C-003"
+          },
+          {
+            "t": "s",
+            "v": "Bernard Leroy"
+          },
+          {
+            "t": "s",
+            "v": "75008"
+          },
+          {
+            "t": "s",
+            "v": "Paris"
+          },
+          {
+            "t": "d",
+            "v": "2025-02-01"
+          },
+          {
+            "t": "d",
+            "v": "2025-08-07"
+          },
+          {
+            "t": "s",
+            "v": "1?000"
+          },
+          {
+            "t": "s",
+            "v": "11122233300033"
+          },
+          {
+            "t": "s",
+            "v": "01 40 00 00 00"
+          },
+          {
+            "t": "s",
+            "v": "b.leroy@exemple.fr"
+          },
+          {
+            "t": "s",
+            "v": "X3"
+          }
+        ]
+      },
+      {
+        "sourceRow": 8,
+        "cells": [
+          {
+            "t": "s",
+            "v": "C-004"
+          },
+          {
+            "t": "s",
+            "v": "Petit"
+          },
+          {
+            "t": "s",
+            "v": "13001"
+          },
+          {
+            "t": "s",
+            "v": "Marseille"
+          },
+          {
+            "t": "d",
+            "v": "2024-11-30"
+          },
+          {
+            "t": "d",
+            "v": "2025-03-02"
+          },
+          {
+            "t": "s",
+            "v": "-45,00"
+          },
+          {
+            "t": "s",
+            "v": "44455566600044"
+          },
+          {
+            "t": "s",
+            "v": "06 98 76 54 32"
+          },
+          {
+            "t": "s",
+            "v": "petit@exemple.fr"
+          },
+          {
+            "t": "s",
+            "v": "X4"
+          }
+        ]
+      },
+      {
+        "sourceRow": 10,
+        "cells": [
+          {
+            "t": "s",
+            "v": "C-005"
+          },
+          {
+            "t": "s",
+            "v": "Moreau"
+          },
+          {
+            "t": "s",
+            "v": "01100"
+          },
+          {
+            "t": "s",
+            "v": "Oyonnax"
+          },
+          {
+            "t": "d",
+            "v": "2024-10-15"
+          },
+          {
+            "t": "d",
+            "v": "2025-11-10"
+          },
+          {
+            "t": "s",
+            "v": "250,75"
+          },
+          {
+            "t": "s",
+            "v": "77788899900055"
+          },
+          {
+            "t": "s",
+            "v": "04 74 00 00 00"
+          },
+          {
+            "t": "s",
+            "v": "moreau@exemple.fr"
+          },
+          {
+            "t": "s",
+            "v": "X5"
+          }
+        ]
+      },
+      {
+        "sourceRow": 12,
+        "cells": [
+          {
+            "t": "s",
+            "v": "C-006"
+          },
+          {
+            "t": "s",
+            "v": "Fournier"
+          },
+          {
+            "t": "s",
+            "v": "97400"
+          },
+          {
+            "t": "s",
+            "v": "Saint-Denis"
+          },
+          {
+            "t": "d",
+            "v": "2025-05-05"
+          },
+          {
+            "t": "d",
+            "v": "2025-06-06"
+          },
+          {
+            "t": "s",
+            "v": "3 500,00"
+          },
+          {
+            "t": "s",
+            "v": "22233344400066"
+          },
+          {
+            "t": "s",
+            "v": "02 62 00 00 00"
+          },
+          {
+            "t": "s",
+            "v": "fournier@exemple.fr"
+          },
+          {
+            "t": "s",
+            "v": "X6"
+          }
+        ]
+      }
+    ]
+  },
+  "removedRows": [
+    {
+      "sourceRow": 7,
+      "reason": "emptyRow"
+    },
+    {
+      "sourceRow": 11,
+      "reason": "emptyRow"
+    },
+    {
+      "sourceRow": 9,
+      "reason": "duplicate",
+      "duplicateOf": 4
+    }
+  ],
+  "counters": {
+    "emptyRowsRemoved": 2,
+    "emptyColumnsRemoved": 1,
+    "cellsTrimmed": 5,
+    "codesRecomposed": 0,
+    "duplicatesFound": 1,
+    "duplicatesRemoved": 1,
+    "duplicatesCreatedByCleaning": 0,
+    "headersRenamed": 3,
+    "cellsCollapsed": 1,
+    "numbersConverted": 0,
+    "datesConverted": 12
+  },
+  "flags": [
+    {
+      "column": "Code postal",
+      "flag": "codeColumn"
+    },
+    {
+      "column": "SIRET",
+      "flag": "codeColumn"
+    },
+    {
+      "column": "Montant HT",
+      "flag": "conversionBlocked",
+      "failing": [
+        {
+          "sourceRow": 6,
+          "value": "1?000"
+        }
+      ],
+      "note": "Excel a remplacé U+202F par ? en enregistrant en ANSI : donnée perdue à la source. Conversion tout ou rien par colonne : la colonne reste en texte."
+    },
+    {
+      "column": null,
+      "flag": "ansiQuestionMarks",
+      "count": 2,
+      "cells": [
+        {
+          "sourceRow": 5,
+          "column": "Nom"
+        },
+        {
+          "sourceRow": 6,
+          "column": "Montant HT"
+        }
+      ],
+      "note": "Windows-1252 : un « ? » peut remplacer un caractère qu'Excel n'a pas pu enregistrer (U+200B ligne 5, U+202F ligne 6)."
+    }
+  ],
+  "mustMatchPowerQuery": true,
+  "encoding": "windows-1252 (proposé après échec UTF-8 strict)",
+  "separator": ";"
+}
