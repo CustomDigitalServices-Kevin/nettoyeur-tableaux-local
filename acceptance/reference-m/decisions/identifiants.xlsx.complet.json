@@ -1,0 +1,118 @@
+{
+  "fixture": "identifiants.xlsx",
+  "expected": "identifiants.xlsx.complet.json",
+  "language": "fr",
+  "decisions": {
+    "Source": "xlsx",
+    "Sheet": "Identifiants",
+    "Delimiter": null,
+    "Encoding": null,
+    "FieldCount": null,
+    "RowsBeforeHeader": 0,
+    "OriginalHeader": [
+      "SIRET num",
+      "EAN13",
+      "IBAN",
+      "Téléphone",
+      "Long tronqué",
+      "Réf sci",
+      "Code postal num",
+      "Quantité",
+      "Code site",
+      "Montant TVA",
+      "Hôtel",
+      "Validé"
+    ],
+    "ColumnNames": [
+      "SIRET num",
+      "EAN13",
+      "IBAN",
+      "Téléphone",
+      "Long tronqué",
+      "Réf sci",
+      "Code postal num",
+      "Quantité",
+      "Code site",
+      "Montant TVA",
+      "Hôtel",
+      "Validé"
+    ],
+    "TrimEdges": true,
+    "ReplaceLineBreaks": true,
+    "CollapseSpaces": true,
+    "Codes": [
+      {
+        "Column": "SIRET num",
+        "Width": null
+      },
+      {
+        "Column": "EAN13",
+        "Width": null
+      },
+      {
+        "Column": "Téléphone",
+        "Width": null
+      },
+      {
+        "Column": "Code site",
+        "Width": null
+      }
+    ],
+    "RemoveEmptyRows": true,
+    "EmptyColumns": [],
+    "RemoveDuplicates": true,
+    "Culture": "fr-FR",
+    "Numbers": [],
+    "Dates": [],
+    "Types": [
+      {
+        "Column": "SIRET num",
+        "Type": "text"
+      },
+      {
+        "Column": "EAN13",
+        "Type": "text"
+      },
+      {
+        "Column": "IBAN",
+        "Type": "text"
+      },
+      {
+        "Column": "Téléphone",
+        "Type": "text"
+      },
+      {
+        "Column": "Long tronqué",
+        "Type": "number"
+      },
+      {
+        "Column": "Réf sci",
+        "Type": "text"
+      },
+      {
+        "Column": "Code postal num",
+        "Type": "number"
+      },
+      {
+        "Column": "Quantité",
+        "Type": "number"
+      },
+      {
+        "Column": "Code site",
+        "Type": "text"
+      },
+      {
+        "Column": "Montant TVA",
+        "Type": "number"
+      },
+      {
+        "Column": "Hôtel",
+        "Type": "number"
+      },
+      {
+        "Column": "Validé",
+        "Type": "number"
+      }
+    ]
+  }
+}
