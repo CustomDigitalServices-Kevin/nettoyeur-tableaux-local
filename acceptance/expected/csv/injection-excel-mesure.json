@@ -1,0 +1,1004 @@
+{
+    "listSeparator":  ";",
+    "files":  [
+                  {
+                      "file":  "injection-trim.csv",
+                      "opened":  [
+                                     {
+                                         "ref":  "I1",
+                                         "hasFormula":  false,
+                                         "formula":  "\u0027=1+1",
+                                         "value":  "\u0027=1+1",
+                                         "prefix":  "",
+                                         "amount":  "-45",
+                                         "amountType":  "Double"
+                                     },
+                                     {
+                                         "ref":  "I2",
+                                         "hasFormula":  false,
+                                         "formula":  "33612345678",
+                                         "value":  "33612345678",
+                                         "prefix":  "",
+                                         "amount":  "12.5",
+                                         "amountType":  "Double"
+                                     },
+                                     {
+                                         "ref":  "I3",
+                                         "hasFormula":  false,
+                                         "formula":  "\u0027-chose",
+                                         "value":  "\u0027-chose",
+                                         "prefix":  "",
+                                         "amount":  "0",
+                                         "amountType":  "Double"
+                                     },
+                                     {
+                                         "ref":  "I4",
+                                         "hasFormula":  false,
+                                         "formula":  "\u0027@SUM(A1)",
+                                         "value":  "\u0027@SUM(A1)",
+                                         "prefix":  "",
+                                         "amount":  "3",
+                                         "amountType":  "Double"
+                                     },
+                                     {
+                                         "ref":  "I5",
+                                         "hasFormula":  false,
+                                         "formula":  "cmd",
+                                         "value":  "cmd",
+                                         "prefix":  "",
+                                         "amount":  "4",
+                                         "amountType":  "Double"
+                                     },
+                                     {
+                                         "ref":  "I6",
+                                         "hasFormula":  false,
+                                         "formula":  "\u0027=HYPERLINK(\"http://exemple.invalid\",\"x\")",
+                                         "value":  "\u0027=HYPERLINK(\"http://exemple.invalid\",\"x\")",
+                                         "prefix":  "",
+                                         "amount":  "5",
+                                         "amountType":  "Double"
+                                     },
+                                     {
+                                         "ref":  "I7",
+                                         "hasFormula":  false,
+                                         "formula":  "\u0027=1+1",
+                                         "value":  "\u0027=1+1",
+                                         "prefix":  "",
+                                         "amount":  "6",
+                                         "amountType":  "Double"
+                                     },
+                                     {
+                                         "ref":  "I8",
+                                         "hasFormula":  false,
+                                         "formula":  "\u0027=2",
+                                         "value":  "\u0027=2",
+                                         "prefix":  "",
+                                         "amount":  "7",
+                                         "amountType":  "Double"
+                                     },
+                                     {
+                                         "ref":  "I9",
+                                         "hasFormula":  false,
+                                         "formula":  "-45",
+                                         "value":  "-45",
+                                         "prefix":  "",
+                                         "amount":  "8",
+                                         "amountType":  "Double"
+                                     },
+                                     {
+                                         "ref":  "I10",
+                                         "hasFormula":  false,
+                                         "formula":  "\u0027＝1+1",
+                                         "value":  "\u0027＝1+1",
+                                         "prefix":  "",
+                                         "amount":  "9",
+                                         "amountType":  "Double"
+                                     },
+                                     {
+                                         "ref":  "I11",
+                                         "hasFormula":  false,
+                                         "formula":  "\u0027=1+1",
+                                         "value":  "\u0027=1+1",
+                                         "prefix":  "",
+                                         "amount":  "10",
+                                         "amountType":  "Double"
+                                     },
+                                     {
+                                         "ref":  "I12",
+                                         "hasFormula":  false,
+                                         "formula":  "ACME;\u0027=1+1",
+                                         "value":  "ACME;\u0027=1+1",
+                                         "prefix":  "",
+                                         "amount":  "11",
+                                         "amountType":  "Double"
+                                     },
+                                     {
+                                         "ref":  "I13",
+                                         "hasFormula":  false,
+                                         "formula":  "x,\u0027=1+1",
+                                         "value":  "x,\u0027=1+1",
+                                         "prefix":  "",
+                                         "amount":  "12",
+                                         "amountType":  "Double"
+                                     },
+                                     {
+                                         "ref":  "I14",
+                                         "hasFormula":  false,
+                                         "formula":  "a;\u0027-5+1",
+                                         "value":  "a;\u0027-5+1",
+                                         "prefix":  "",
+                                         "amount":  "13",
+                                         "amountType":  "Double"
+                                     },
+                                     {
+                                         "ref":  "I15",
+                                         "hasFormula":  false,
+                                         "formula":  "a;-5",
+                                         "value":  "a;-5",
+                                         "prefix":  "",
+                                         "amount":  "14",
+                                         "amountType":  "Double"
+                                     },
+                                     {
+                                         "ref":  "I16",
+                                         "hasFormula":  false,
+                                         "formula":  "x;\"\u0027=3+3\"",
+                                         "value":  "x;\"\u0027=3+3\"",
+                                         "prefix":  "",
+                                         "amount":  "15",
+                                         "amountType":  "Double"
+                                     },
+                                     {
+                                         "ref":  "I17",
+                                         "hasFormula":  false,
+                                         "formula":  "Date_x0020_de",
+                                         "value":  "Date_x0020_de",
+                                         "prefix":  "",
+                                         "amount":  "16",
+                                         "amountType":  "Double"
+                                     },
+                                     {
+                                         "ref":  "I18",
+                                         "hasFormula":  false,
+                                         "formula":  "Paris, -5+1",
+                                         "value":  "Paris, -5+1",
+                                         "prefix":  "",
+                                         "amount":  "17",
+                                         "amountType":  "Double"
+                                     }
+                                 ],
+                      "afterResave":  [
+                                          {
+                                              "ref":  "I1",
+                                              "hasFormula":  false,
+                                              "formula":  "\u0027=1+1",
+                                              "value":  "\u0027=1+1",
+                                              "prefix":  "",
+                                              "amount":  "-45",
+                                              "amountType":  "Double"
+                                          },
+                                          {
+                                              "ref":  "I2",
+                                              "hasFormula":  false,
+                                              "formula":  "33612345678",
+                                              "value":  "33612345678",
+                                              "prefix":  "",
+                                              "amount":  "12.5",
+                                              "amountType":  "Double"
+                                          },
+                                          {
+                                              "ref":  "I3",
+                                              "hasFormula":  false,
+                                              "formula":  "\u0027-chose",
+                                              "value":  "\u0027-chose",
+                                              "prefix":  "",
+                                              "amount":  "0",
+                                              "amountType":  "Double"
+                                          },
+                                          {
+                                              "ref":  "I4",
+                                              "hasFormula":  false,
+                                              "formula":  "\u0027@SUM(A1)",
+                                              "value":  "\u0027@SUM(A1)",
+                                              "prefix":  "",
+                                              "amount":  "3",
+                                              "amountType":  "Double"
+                                          },
+                                          {
+                                              "ref":  "I5",
+                                              "hasFormula":  false,
+                                              "formula":  "cmd",
+                                              "value":  "cmd",
+                                              "prefix":  "",
+                                              "amount":  "4",
+                                              "amountType":  "Double"
+                                          },
+                                          {
+                                              "ref":  "I6",
+                                              "hasFormula":  false,
+                                              "formula":  "\u0027=HYPERLINK(\"http://exemple.invalid\",\"x\")",
+                                              "value":  "\u0027=HYPERLINK(\"http://exemple.invalid\",\"x\")",
+                                              "prefix":  "",
+                                              "amount":  "5",
+                                              "amountType":  "Double"
+                                          },
+                                          {
+                                              "ref":  "I7",
+                                              "hasFormula":  false,
+                                              "formula":  "\u0027=1+1",
+                                              "value":  "\u0027=1+1",
+                                              "prefix":  "",
+                                              "amount":  "6",
+                                              "amountType":  "Double"
+                                          },
+                                          {
+                                              "ref":  "I8",
+                                              "hasFormula":  false,
+                                              "formula":  "\u0027=2",
+                                              "value":  "\u0027=2",
+                                              "prefix":  "",
+                                              "amount":  "7",
+                                              "amountType":  "Double"
+                                          },
+                                          {
+                                              "ref":  "I9",
+                                              "hasFormula":  false,
+                                              "formula":  "-45",
+                                              "value":  "-45",
+                                              "prefix":  "",
+                                              "amount":  "8",
+                                              "amountType":  "Double"
+                                          },
+                                          {
+                                              "ref":  "I10",
+                                              "hasFormula":  false,
+                                              "formula":  "\u0027?1+1",
+                                              "value":  "\u0027?1+1",
+                                              "prefix":  "",
+                                              "amount":  "9",
+                                              "amountType":  "Double"
+                                          },
+                                          {
+                                              "ref":  "I11",
+                                              "hasFormula":  false,
+                                              "formula":  "\u0027=1+1",
+                                              "value":  "\u0027=1+1",
+                                              "prefix":  "",
+                                              "amount":  "10",
+                                              "amountType":  "Double"
+                                          },
+                                          {
+                                              "ref":  "I12",
+                                              "hasFormula":  false,
+                                              "formula":  "ACME;\u0027=1+1",
+                                              "value":  "ACME;\u0027=1+1",
+                                              "prefix":  "",
+                                              "amount":  "11",
+                                              "amountType":  "Double"
+                                          },
+                                          {
+                                              "ref":  "I13",
+                                              "hasFormula":  false,
+                                              "formula":  "x,\u0027=1+1",
+                                              "value":  "x,\u0027=1+1",
+                                              "prefix":  "",
+                                              "amount":  "12",
+                                              "amountType":  "Double"
+                                          },
+                                          {
+                                              "ref":  "I14",
+                                              "hasFormula":  false,
+                                              "formula":  "a;\u0027-5+1",
+                                              "value":  "a;\u0027-5+1",
+                                              "prefix":  "",
+                                              "amount":  "13",
+                                              "amountType":  "Double"
+                                          },
+                                          {
+                                              "ref":  "I15",
+                                              "hasFormula":  false,
+                                              "formula":  "a;-5",
+                                              "value":  "a;-5",
+                                              "prefix":  "",
+                                              "amount":  "14",
+                                              "amountType":  "Double"
+                                          },
+                                          {
+                                              "ref":  "I16",
+                                              "hasFormula":  false,
+                                              "formula":  "x;\"\u0027=3+3\"",
+                                              "value":  "x;\"\u0027=3+3\"",
+                                              "prefix":  "",
+                                              "amount":  "15",
+                                              "amountType":  "Double"
+                                          },
+                                          {
+                                              "ref":  "I17",
+                                              "hasFormula":  false,
+                                              "formula":  "Date_x0020_de",
+                                              "value":  "Date_x0020_de",
+                                              "prefix":  "",
+                                              "amount":  "16",
+                                              "amountType":  "Double"
+                                          },
+                                          {
+                                              "ref":  "I18",
+                                              "hasFormula":  false,
+                                              "formula":  "Paris, -5+1",
+                                              "value":  "Paris, -5+1",
+                                              "prefix":  "",
+                                              "amount":  "17",
+                                              "amountType":  "Double"
+                                          }
+                                      ],
+                      "formulasOpen":  0,
+                      "formulasAfter":  0
+                  },
+                  {
+                      "file":  "injection-sans-trim.csv",
+                      "opened":  [
+                                     {
+                                         "ref":  "I1",
+                                         "hasFormula":  false,
+                                         "formula":  "\u0027=1+1",
+                                         "value":  "\u0027=1+1",
+                                         "prefix":  "",
+                                         "amount":  "-45",
+                                         "amountType":  "Double"
+                                     },
+                                     {
+                                         "ref":  "I2",
+                                         "hasFormula":  false,
+                                         "formula":  "33612345678",
+                                         "value":  "33612345678",
+                                         "prefix":  "",
+                                         "amount":  "12.5",
+                                         "amountType":  "Double"
+                                     },
+                                     {
+                                         "ref":  "I3",
+                                         "hasFormula":  false,
+                                         "formula":  "\u0027-chose",
+                                         "value":  "\u0027-chose",
+                                         "prefix":  "",
+                                         "amount":  "0",
+                                         "amountType":  "Double"
+                                     },
+                                     {
+                                         "ref":  "I4",
+                                         "hasFormula":  false,
+                                         "formula":  "\u0027@SUM(A1)",
+                                         "value":  "\u0027@SUM(A1)",
+                                         "prefix":  "",
+                                         "amount":  "3",
+                                         "amountType":  "Double"
+                                     },
+                                     {
+                                         "ref":  "I5",
+                                         "hasFormula":  false,
+                                         "formula":  "\u0027\tcmd",
+                                         "value":  "\u0027\tcmd",
+                                         "prefix":  "",
+                                         "amount":  "4",
+                                         "amountType":  "Double"
+                                     },
+                                     {
+                                         "ref":  "I6",
+                                         "hasFormula":  false,
+                                         "formula":  "\u0027=HYPERLINK(\"http://exemple.invalid\",\"x\")",
+                                         "value":  "\u0027=HYPERLINK(\"http://exemple.invalid\",\"x\")",
+                                         "prefix":  "",
+                                         "amount":  "5",
+                                         "amountType":  "Double"
+                                     },
+                                     {
+                                         "ref":  "I7",
+                                         "hasFormula":  false,
+                                         "formula":  " =1+1",
+                                         "value":  " =1+1",
+                                         "prefix":  "",
+                                         "amount":  "6",
+                                         "amountType":  "Double"
+                                     },
+                                     {
+                                         "ref":  "I8",
+                                         "hasFormula":  false,
+                                         "formula":  "\u0027\r=2",
+                                         "value":  "\u0027\r=2",
+                                         "prefix":  "",
+                                         "amount":  "7",
+                                         "amountType":  "Double"
+                                     },
+                                     {
+                                         "ref":  "I9",
+                                         "hasFormula":  false,
+                                         "formula":  "-45",
+                                         "value":  "-45",
+                                         "prefix":  "",
+                                         "amount":  "8",
+                                         "amountType":  "Double"
+                                     },
+                                     {
+                                         "ref":  "I10",
+                                         "hasFormula":  false,
+                                         "formula":  "\u0027＝1+1",
+                                         "value":  "\u0027＝1+1",
+                                         "prefix":  "",
+                                         "amount":  "9",
+                                         "amountType":  "Double"
+                                     },
+                                     {
+                                         "ref":  "I11",
+                                         "hasFormula":  false,
+                                         "formula":  "\u0027\n=1+1",
+                                         "value":  "\u0027\n=1+1",
+                                         "prefix":  "",
+                                         "amount":  "10",
+                                         "amountType":  "Double"
+                                     },
+                                     {
+                                         "ref":  "I12",
+                                         "hasFormula":  false,
+                                         "formula":  "ACME;\u0027=1+1",
+                                         "value":  "ACME;\u0027=1+1",
+                                         "prefix":  "",
+                                         "amount":  "11",
+                                         "amountType":  "Double"
+                                     },
+                                     {
+                                         "ref":  "I13",
+                                         "hasFormula":  false,
+                                         "formula":  "x,\u0027=1+1",
+                                         "value":  "x,\u0027=1+1",
+                                         "prefix":  "",
+                                         "amount":  "12",
+                                         "amountType":  "Double"
+                                     },
+                                     {
+                                         "ref":  "I14",
+                                         "hasFormula":  false,
+                                         "formula":  "a;\u0027-5+1",
+                                         "value":  "a;\u0027-5+1",
+                                         "prefix":  "",
+                                         "amount":  "13",
+                                         "amountType":  "Double"
+                                     },
+                                     {
+                                         "ref":  "I15",
+                                         "hasFormula":  false,
+                                         "formula":  "a;-5",
+                                         "value":  "a;-5",
+                                         "prefix":  "",
+                                         "amount":  "14",
+                                         "amountType":  "Double"
+                                     },
+                                     {
+                                         "ref":  "I16",
+                                         "hasFormula":  false,
+                                         "formula":  "x;\"\u0027=3+3\"",
+                                         "value":  "x;\"\u0027=3+3\"",
+                                         "prefix":  "",
+                                         "amount":  "15",
+                                         "amountType":  "Double"
+                                     },
+                                     {
+                                         "ref":  "I17",
+                                         "hasFormula":  false,
+                                         "formula":  "Date_x0020_de",
+                                         "value":  "Date_x0020_de",
+                                         "prefix":  "",
+                                         "amount":  "16",
+                                         "amountType":  "Double"
+                                     },
+                                     {
+                                         "ref":  "I18",
+                                         "hasFormula":  false,
+                                         "formula":  "Paris, -5+1",
+                                         "value":  "Paris, -5+1",
+                                         "prefix":  "",
+                                         "amount":  "17",
+                                         "amountType":  "Double"
+                                     }
+                                 ],
+                      "afterResave":  [
+                                          {
+                                              "ref":  "I1",
+                                              "hasFormula":  false,
+                                              "formula":  "\u0027=1+1",
+                                              "value":  "\u0027=1+1",
+                                              "prefix":  "",
+                                              "amount":  "-45",
+                                              "amountType":  "Double"
+                                          },
+                                          {
+                                              "ref":  "I2",
+                                              "hasFormula":  false,
+                                              "formula":  "33612345678",
+                                              "value":  "33612345678",
+                                              "prefix":  "",
+                                              "amount":  "12.5",
+                                              "amountType":  "Double"
+                                          },
+                                          {
+                                              "ref":  "I3",
+                                              "hasFormula":  false,
+                                              "formula":  "\u0027-chose",
+                                              "value":  "\u0027-chose",
+                                              "prefix":  "",
+                                              "amount":  "0",
+                                              "amountType":  "Double"
+                                          },
+                                          {
+                                              "ref":  "I4",
+                                              "hasFormula":  false,
+                                              "formula":  "\u0027@SUM(A1)",
+                                              "value":  "\u0027@SUM(A1)",
+                                              "prefix":  "",
+                                              "amount":  "3",
+                                              "amountType":  "Double"
+                                          },
+                                          {
+                                              "ref":  "I5",
+                                              "hasFormula":  false,
+                                              "formula":  "\u0027\tcmd",
+                                              "value":  "\u0027\tcmd",
+                                              "prefix":  "",
+                                              "amount":  "4",
+                                              "amountType":  "Double"
+                                          },
+                                          {
+                                              "ref":  "I6",
+                                              "hasFormula":  false,
+                                              "formula":  "\u0027=HYPERLINK(\"http://exemple.invalid\",\"x\")",
+                                              "value":  "\u0027=HYPERLINK(\"http://exemple.invalid\",\"x\")",
+                                              "prefix":  "",
+                                              "amount":  "5",
+                                              "amountType":  "Double"
+                                          },
+                                          {
+                                              "ref":  "I7",
+                                              "hasFormula":  false,
+                                              "formula":  " =1+1",
+                                              "value":  " =1+1",
+                                              "prefix":  "",
+                                              "amount":  "6",
+                                              "amountType":  "Double"
+                                          },
+                                          {
+                                              "ref":  "I8",
+                                              "hasFormula":  false,
+                                              "formula":  "\u0027\r=2",
+                                              "value":  "\u0027\r=2",
+                                              "prefix":  "",
+                                              "amount":  "7",
+                                              "amountType":  "Double"
+                                          },
+                                          {
+                                              "ref":  "I9",
+                                              "hasFormula":  false,
+                                              "formula":  "-45",
+                                              "value":  "-45",
+                                              "prefix":  "",
+                                              "amount":  "8",
+                                              "amountType":  "Double"
+                                          },
+                                          {
+                                              "ref":  "I10",
+                                              "hasFormula":  false,
+                                              "formula":  "\u0027?1+1",
+                                              "value":  "\u0027?1+1",
+                                              "prefix":  "",
+                                              "amount":  "9",
+                                              "amountType":  "Double"
+                                          },
+                                          {
+                                              "ref":  "I11",
+                                              "hasFormula":  false,
+                                              "formula":  "\u0027\n=1+1",
+                                              "value":  "\u0027\n=1+1",
+                                              "prefix":  "",
+                                              "amount":  "10",
+                                              "amountType":  "Double"
+                                          },
+                                          {
+                                              "ref":  "I12",
+                                              "hasFormula":  false,
+                                              "formula":  "ACME;\u0027=1+1",
+                                              "value":  "ACME;\u0027=1+1",
+                                              "prefix":  "",
+                                              "amount":  "11",
+                                              "amountType":  "Double"
+                                          },
+                                          {
+                                              "ref":  "I13",
+                                              "hasFormula":  false,
+                                              "formula":  "x,\u0027=1+1",
+                                              "value":  "x,\u0027=1+1",
+                                              "prefix":  "",
+                                              "amount":  "12",
+                                              "amountType":  "Double"
+                                          },
+                                          {
+                                              "ref":  "I14",
+                                              "hasFormula":  false,
+                                              "formula":  "a;\u0027-5+1",
+                                              "value":  "a;\u0027-5+1",
+                                              "prefix":  "",
+                                              "amount":  "13",
+                                              "amountType":  "Double"
+                                          },
+                                          {
+                                              "ref":  "I15",
+                                              "hasFormula":  false,
+                                              "formula":  "a;-5",
+                                              "value":  "a;-5",
+                                              "prefix":  "",
+                                              "amount":  "14",
+                                              "amountType":  "Double"
+                                          },
+                                          {
+                                              "ref":  "I16",
+                                              "hasFormula":  false,
+                                              "formula":  "x;\"\u0027=3+3\"",
+                                              "value":  "x;\"\u0027=3+3\"",
+                                              "prefix":  "",
+                                              "amount":  "15",
+                                              "amountType":  "Double"
+                                          },
+                                          {
+                                              "ref":  "I17",
+                                              "hasFormula":  false,
+                                              "formula":  "Date_x0020_de",
+                                              "value":  "Date_x0020_de",
+                                              "prefix":  "",
+                                              "amount":  "16",
+                                              "amountType":  "Double"
+                                          },
+                                          {
+                                              "ref":  "I18",
+                                              "hasFormula":  false,
+                                              "formula":  "Paris, -5+1",
+                                              "value":  "Paris, -5+1",
+                                              "prefix":  "",
+                                              "amount":  "17",
+                                              "amountType":  "Double"
+                                          }
+                                      ],
+                      "formulasOpen":  0,
+                      "formulasAfter":  0
+                  },
+                  {
+                      "file":  "injection-trim-virgule.csv",
+                      "opened":  [
+                                     {
+                                         "ref":  "I1,\u0027=1+1,-45",
+                                         "hasFormula":  false,
+                                         "formula":  "",
+                                         "value":  "",
+                                         "prefix":  "",
+                                         "amount":  "",
+                                         "amountType":  "empty"
+                                     },
+                                     {
+                                         "ref":  "I2,+33612345678,\"12,5\"",
+                                         "hasFormula":  false,
+                                         "formula":  "",
+                                         "value":  "",
+                                         "prefix":  "",
+                                         "amount":  "",
+                                         "amountType":  "empty"
+                                     },
+                                     {
+                                         "ref":  "I3,\u0027-chose,0",
+                                         "hasFormula":  false,
+                                         "formula":  "",
+                                         "value":  "",
+                                         "prefix":  "",
+                                         "amount":  "",
+                                         "amountType":  "empty"
+                                     },
+                                     {
+                                         "ref":  "I4,\u0027@SUM(A1),3",
+                                         "hasFormula":  false,
+                                         "formula":  "",
+                                         "value":  "",
+                                         "prefix":  "",
+                                         "amount":  "",
+                                         "amountType":  "empty"
+                                     },
+                                     {
+                                         "ref":  "I5,cmd,4",
+                                         "hasFormula":  false,
+                                         "formula":  "",
+                                         "value":  "",
+                                         "prefix":  "",
+                                         "amount":  "",
+                                         "amountType":  "empty"
+                                     },
+                                     {
+                                         "ref":  "I6,\"\u0027=HYPERLINK(\"\"http://exemple.invalid\"\",\"\"x\"\")\",5",
+                                         "hasFormula":  false,
+                                         "formula":  "",
+                                         "value":  "",
+                                         "prefix":  "",
+                                         "amount":  "",
+                                         "amountType":  "empty"
+                                     },
+                                     {
+                                         "ref":  "I7,\u0027=1+1,6",
+                                         "hasFormula":  false,
+                                         "formula":  "",
+                                         "value":  "",
+                                         "prefix":  "",
+                                         "amount":  "",
+                                         "amountType":  "empty"
+                                     },
+                                     {
+                                         "ref":  "I8,\u0027=2,7",
+                                         "hasFormula":  false,
+                                         "formula":  "",
+                                         "value":  "",
+                                         "prefix":  "",
+                                         "amount":  "",
+                                         "amountType":  "empty"
+                                     },
+                                     {
+                                         "ref":  "I9,\"-45,00\",8",
+                                         "hasFormula":  false,
+                                         "formula":  "",
+                                         "value":  "",
+                                         "prefix":  "",
+                                         "amount":  "",
+                                         "amountType":  "empty"
+                                     },
+                                     {
+                                         "ref":  "I10,\u0027＝1+1,9",
+                                         "hasFormula":  false,
+                                         "formula":  "",
+                                         "value":  "",
+                                         "prefix":  "",
+                                         "amount":  "",
+                                         "amountType":  "empty"
+                                     },
+                                     {
+                                         "ref":  "I11,\u0027=1+1,10",
+                                         "hasFormula":  false,
+                                         "formula":  "",
+                                         "value":  "",
+                                         "prefix":  "",
+                                         "amount":  "",
+                                         "amountType":  "empty"
+                                     },
+                                     {
+                                         "ref":  "I12,ACME",
+                                         "hasFormula":  false,
+                                         "formula":  "\u0027=1+1,11",
+                                         "value":  "\u0027=1+1,11",
+                                         "prefix":  "",
+                                         "amount":  "",
+                                         "amountType":  "empty"
+                                     },
+                                     {
+                                         "ref":  "I13,\"x,\u0027=1+1\",12",
+                                         "hasFormula":  false,
+                                         "formula":  "",
+                                         "value":  "",
+                                         "prefix":  "",
+                                         "amount":  "",
+                                         "amountType":  "empty"
+                                     },
+                                     {
+                                         "ref":  "I14,a",
+                                         "hasFormula":  false,
+                                         "formula":  "\u0027-5+1,13",
+                                         "value":  "\u0027-5+1,13",
+                                         "prefix":  "",
+                                         "amount":  "",
+                                         "amountType":  "empty"
+                                     },
+                                     {
+                                         "ref":  "I15,a",
+                                         "hasFormula":  false,
+                                         "formula":  "-5.14",
+                                         "value":  "-5.14",
+                                         "prefix":  "",
+                                         "amount":  "",
+                                         "amountType":  "empty"
+                                     },
+                                     {
+                                         "ref":  "I16,\"x",
+                                         "hasFormula":  false,
+                                         "formula":  "\u0027=3+3\"\"\",15",
+                                         "value":  "\u0027=3+3\"\"\",15",
+                                         "prefix":  "",
+                                         "amount":  "",
+                                         "amountType":  "empty"
+                                     },
+                                     {
+                                         "ref":  "I17,Date_x0020_de,16",
+                                         "hasFormula":  false,
+                                         "formula":  "",
+                                         "value":  "",
+                                         "prefix":  "",
+                                         "amount":  "",
+                                         "amountType":  "empty"
+                                     },
+                                     {
+                                         "ref":  "I18,\"Paris, -5+1\",17",
+                                         "hasFormula":  false,
+                                         "formula":  "",
+                                         "value":  "",
+                                         "prefix":  "",
+                                         "amount":  "",
+                                         "amountType":  "empty"
+                                     }
+                                 ],
+                      "afterResave":  [
+                                          {
+                                              "ref":  "I1,\u0027=1+1,-45",
+                                              "hasFormula":  false,
+                                              "formula":  "",
+                                              "value":  "",
+                                              "prefix":  "",
+                                              "amount":  "",
+                                              "amountType":  "empty"
+                                          },
+                                          {
+                                              "ref":  "I2,+33612345678,\"12,5\"",
+                                              "hasFormula":  false,
+                                              "formula":  "",
+                                              "value":  "",
+                                              "prefix":  "",
+                                              "amount":  "",
+                                              "amountType":  "empty"
+                                          },
+                                          {
+                                              "ref":  "I3,\u0027-chose,0",
+                                              "hasFormula":  false,
+                                              "formula":  "",
+                                              "value":  "",
+                                              "prefix":  "",
+                                              "amount":  "",
+                                              "amountType":  "empty"
+                                          },
+                                          {
+                                              "ref":  "I4,\u0027@SUM(A1),3",
+                                              "hasFormula":  false,
+                                              "formula":  "",
+                                              "value":  "",
+                                              "prefix":  "",
+                                              "amount":  "",
+                                              "amountType":  "empty"
+                                          },
+                                          {
+                                              "ref":  "I5,cmd,4",
+                                              "hasFormula":  false,
+                                              "formula":  "",
+                                              "value":  "",
+                                              "prefix":  "",
+                                              "amount":  "",
+                                              "amountType":  "empty"
+                                          },
+                                          {
+                                              "ref":  "I6,\"\u0027=HYPERLINK(\"\"http://exemple.invalid\"\",\"\"x\"\")\",5",
+                                              "hasFormula":  false,
+                                              "formula":  "",
+                                              "value":  "",
+                                              "prefix":  "",
+                                              "amount":  "",
+                                              "amountType":  "empty"
+                                          },
+                                          {
+                                              "ref":  "I7,\u0027=1+1,6",
+                                              "hasFormula":  false,
+                                              "formula":  "",
+                                              "value":  "",
+                                              "prefix":  "",
+                                              "amount":  "",
+                                              "amountType":  "empty"
+                                          },
+                                          {
+                                              "ref":  "I8,\u0027=2,7",
+                                              "hasFormula":  false,
+                                              "formula":  "",
+                                              "value":  "",
+                                              "prefix":  "",
+                                              "amount":  "",
+                                              "amountType":  "empty"
+                                          },
+                                          {
+                                              "ref":  "I9,\"-45,00\",8",
+                                              "hasFormula":  false,
+                                              "formula":  "",
+                                              "value":  "",
+                                              "prefix":  "",
+                                              "amount":  "",
+                                              "amountType":  "empty"
+                                          },
+                                          {
+                                              "ref":  "I10,\u0027?1+1,9",
+                                              "hasFormula":  false,
+                                              "formula":  "",
+                                              "value":  "",
+                                              "prefix":  "",
+                                              "amount":  "",
+                                              "amountType":  "empty"
+                                          },
+                                          {
+                                              "ref":  "I11,\u0027=1+1,10",
+                                              "hasFormula":  false,
+                                              "formula":  "",
+                                              "value":  "",
+                                              "prefix":  "",
+                                              "amount":  "",
+                                              "amountType":  "empty"
+                                          },
+                                          {
+                                              "ref":  "I12,ACME",
+                                              "hasFormula":  false,
+                                              "formula":  "\u0027=1+1,11",
+                                              "value":  "\u0027=1+1,11",
+                                              "prefix":  "",
+                                              "amount":  "",
+                                              "amountType":  "empty"
+                                          },
+                                          {
+                                              "ref":  "I13,\"x,\u0027=1+1\",12",
+                                              "hasFormula":  false,
+                                              "formula":  "",
+                                              "value":  "",
+                                              "prefix":  "",
+                                              "amount":  "",
+                                              "amountType":  "empty"
+                                          },
+                                          {
+                                              "ref":  "I14,a",
+                                              "hasFormula":  false,
+                                              "formula":  "\u0027-5+1,13",
+                                              "value":  "\u0027-5+1,13",
+                                              "prefix":  "",
+                                              "amount":  "",
+                                              "amountType":  "empty"
+                                          },
+                                          {
+                                              "ref":  "I15,a",
+                                              "hasFormula":  false,
+                                              "formula":  "-5.14",
+                                              "value":  "-5.14",
+                                              "prefix":  "",
+                                              "amount":  "",
+                                              "amountType":  "empty"
+                                          },
+                                          {
+                                              "ref":  "I16,\"x",
+                                              "hasFormula":  false,
+                                              "formula":  "\u0027=3+3\"\"\",15",
+                                              "value":  "\u0027=3+3\"\"\",15",
+                                              "prefix":  "",
+                                              "amount":  "",
+                                              "amountType":  "empty"
+                                          },
+                                          {
+                                              "ref":  "I17,Date_x0020_de,16",
+                                              "hasFormula":  false,
+                                              "formula":  "",
+                                              "value":  "",
+                                              "prefix":  "",
+                                              "amount":  "",
+                                              "amountType":  "empty"
+                                          },
+                                          {
+                                              "ref":  "I18,\"Paris, -5+1\",17",
+                                              "hasFormula":  false,
+                                              "formula":  "",
+                                              "value":  "",
+                                              "prefix":  "",
+                                              "amount":  "",
+                                              "amountType":  "empty"
+                                          }
+                                      ],
+                      "formulasOpen":  0,
+                      "formulasAfter":  0
+                  }
+              ]
+}
