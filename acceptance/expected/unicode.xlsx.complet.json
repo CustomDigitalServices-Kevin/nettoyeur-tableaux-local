@@ -1,0 +1,312 @@
+{
+  "fixture": "unicode.xlsx",
+  "sheet": "Unicode",
+  "headerRow": 1,
+  "dataLocale": "fr-FR",
+  "rules": {
+    "trimEdges": true,
+    "removeEmptyRows": true,
+    "removeEmptyColumns": true,
+    "protectCodes": true,
+    "removeDuplicates": true,
+    "harmonizeHeaders": true,
+    "collapseInnerSpaces": true,
+    "replaceInnerLineBreaks": true,
+    "convertNumbers": true,
+    "convertDates": true
+  },
+  "choices": {},
+  "profileRows": 20,
+  "profile": {
+    "Cas": {
+      "kind": "text"
+    },
+    "Valeur": {
+      "kind": "text"
+    }
+  },
+  "output": {
+    "columns": [
+      "Cas",
+      "Valeur"
+    ],
+    "rows": [
+      {
+        "sourceRow": 2,
+        "cells": [
+          {
+            "t": "s",
+            "v": "nbsp-bords"
+          },
+          {
+            "t": "s",
+            "v": "Dupont"
+          }
+        ]
+      },
+      {
+        "sourceRow": 3,
+        "cells": [
+          {
+            "t": "s",
+            "v": "nnbsp-bords"
+          },
+          {
+            "t": "s",
+            "v": "x"
+          }
+        ]
+      },
+      {
+        "sourceRow": 4,
+        "cells": [
+          {
+            "t": "s",
+            "v": "zw-debut"
+          },
+          {
+            "t": "s",
+            "v": "Martin"
+          }
+        ]
+      },
+      {
+        "sourceRow": 5,
+        "cells": [
+          {
+            "t": "s",
+            "v": "zw-milieu"
+          },
+          {
+            "t": "s",
+            "v": "ab"
+          }
+        ]
+      },
+      {
+        "sourceRow": 6,
+        "cells": [
+          {
+            "t": "s",
+            "v": "bom-debut"
+          },
+          {
+            "t": "s",
+            "v": "z"
+          }
+        ]
+      },
+      {
+        "sourceRow": 7,
+        "cells": [
+          {
+            "t": "s",
+            "v": "emoji-zwj"
+          },
+          {
+            "t": "s",
+            "v": "👩‍💻"
+          }
+        ]
+      },
+      {
+        "sourceRow": 8,
+        "cells": [
+          {
+            "t": "s",
+            "v": "persan-zwnj"
+          },
+          {
+            "t": "s",
+            "v": "می‌خواهم"
+          }
+        ]
+      },
+      {
+        "sourceRow": 9,
+        "cells": [
+          {
+            "t": "s",
+            "v": "zwj-bords"
+          },
+          {
+            "t": "s",
+            "v": "y"
+          }
+        ]
+      },
+      {
+        "sourceRow": 10,
+        "cells": [
+          {
+            "t": "s",
+            "v": "figure-space"
+          },
+          {
+            "t": "s",
+            "v": "1"
+          }
+        ]
+      },
+      {
+        "sourceRow": 11,
+        "cells": [
+          {
+            "t": "s",
+            "v": "thin-space"
+          },
+          {
+            "t": "s",
+            "v": "a"
+          }
+        ]
+      },
+      {
+        "sourceRow": 12,
+        "cells": [
+          {
+            "t": "s",
+            "v": "ideo-space"
+          },
+          {
+            "t": "s",
+            "v": "b"
+          }
+        ]
+      },
+      {
+        "sourceRow": 13,
+        "cells": [
+          {
+            "t": "s",
+            "v": "word-joiner"
+          },
+          {
+            "t": "s",
+            "v": "cd"
+          }
+        ]
+      },
+      {
+        "sourceRow": 14,
+        "cells": [
+          {
+            "t": "s",
+            "v": "soft-hyphen"
+          },
+          {
+            "t": "s",
+            "v": "produit"
+          }
+        ]
+      },
+      {
+        "sourceRow": 15,
+        "cells": [
+          {
+            "t": "s",
+            "v": "tab-bords"
+          },
+          {
+            "t": "s",
+            "v": "t"
+          }
+        ]
+      },
+      {
+        "sourceRow": 16,
+        "cells": [
+          {
+            "t": "s",
+            "v": "saut-ligne-milieu"
+          },
+          {
+            "t": "s",
+            "v": "ligne1 ligne2"
+          }
+        ]
+      },
+      {
+        "sourceRow": 17,
+        "cells": [
+          {
+            "t": "s",
+            "v": "espaces-multiples"
+          },
+          {
+            "t": "s",
+            "v": "a b"
+          }
+        ]
+      },
+      {
+        "sourceRow": 18,
+        "cells": [
+          {
+            "t": "s",
+            "v": "vide-espaces"
+          },
+          null
+        ]
+      },
+      {
+        "sourceRow": 19,
+        "cells": [
+          {
+            "t": "s",
+            "v": "vide-nbsp"
+          },
+          null
+        ]
+      },
+      {
+        "sourceRow": 20,
+        "cells": [
+          {
+            "t": "s",
+            "v": "zwnj-bords"
+          },
+          {
+            "t": "s",
+            "v": "z"
+          }
+        ]
+      },
+      {
+        "sourceRow": 21,
+        "cells": [
+          {
+            "t": "s",
+            "v": "nel-bords"
+          },
+          {
+            "t": "s",
+            "v": "w"
+          }
+        ]
+      }
+    ]
+  },
+  "removedRows": [
+    {
+      "sourceRow": 22,
+      "reason": "emptyRow"
+    }
+  ],
+  "counters": {
+    "emptyRowsRemoved": 1,
+    "emptyColumnsRemoved": 0,
+    "cellsTrimmed": 18,
+    "codesRecomposed": 0,
+    "duplicatesFound": 0,
+    "duplicatesRemoved": 0,
+    "duplicatesCreatedByCleaning": 0,
+    "headersRenamed": 0,
+    "cellsCollapsed": 1,
+    "lineBreaksReplaced": 1,
+    "numbersConverted": 0,
+    "datesConverted": 0
+  },
+  "flags": [],
+  "mustMatchPowerQuery": true
+}
