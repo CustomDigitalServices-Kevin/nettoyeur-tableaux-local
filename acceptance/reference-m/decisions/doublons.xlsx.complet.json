@@ -1,0 +1,57 @@
+{
+  "fixture": "doublons.xlsx",
+  "expected": "doublons.xlsx.complet.json",
+  "language": "fr",
+  "decisions": {
+    "Source": "xlsx",
+    "Sheet": "Doublons",
+    "Delimiter": null,
+    "Encoding": null,
+    "FieldCount": null,
+    "RowsBeforeHeader": 0,
+    "OriginalHeader": [
+      "Nom",
+      "Code postal",
+      "Montant"
+    ],
+    "ColumnNames": [
+      "Nom",
+      "Code postal",
+      "Montant"
+    ],
+    "TrimEdges": true,
+    "ReplaceLineBreaks": true,
+    "CollapseSpaces": true,
+    "Codes": [
+      {
+        "Column": "Code postal",
+        "Width": 5
+      }
+    ],
+    "RemoveEmptyRows": true,
+    "EmptyColumns": [],
+    "RemoveDuplicates": true,
+    "Culture": "fr-FR",
+    "Numbers": [
+      {
+        "Column": "Montant",
+        "Culture": "fr-FR"
+      }
+    ],
+    "Dates": [],
+    "Types": [
+      {
+        "Column": "Nom",
+        "Type": "text"
+      },
+      {
+        "Column": "Code postal",
+        "Type": "text"
+      },
+      {
+        "Column": "Montant",
+        "Type": "number"
+      }
+    ]
+  }
+}
