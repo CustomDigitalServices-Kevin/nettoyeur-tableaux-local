@@ -1,0 +1,119 @@
+{
+  "fixture": "export-crm-fictif-ansi.csv",
+  "expected": "export-crm-fictif-ansi.csv.complet.json",
+  "language": "fr",
+  "decisions": {
+    "Source": "csv",
+    "Sheet": null,
+    "Delimiter": ";",
+    "Encoding": 1252,
+    "FieldCount": 12,
+    "RowsBeforeHeader": 2,
+    "OriginalHeader": [
+      " Code client",
+      "Nom  ",
+      "Code postal",
+      "Ville",
+      "Date de création",
+      "Date relance",
+      "Montant HT",
+      "SIRET",
+      "Téléphone",
+      "",
+      "Email",
+      "Code client"
+    ],
+    "ColumnNames": [
+      "Code client",
+      "Nom",
+      "Code postal",
+      "Ville",
+      "Date de création",
+      "Date relance",
+      "Montant HT",
+      "SIRET",
+      "Téléphone",
+      "Column10",
+      "Email",
+      "Code client_1"
+    ],
+    "TrimEdges": true,
+    "ReplaceLineBreaks": true,
+    "CollapseSpaces": true,
+    "Codes": [
+      {
+        "Column": "Code postal",
+        "Width": null
+      },
+      {
+        "Column": "SIRET",
+        "Width": null
+      }
+    ],
+    "RemoveEmptyRows": true,
+    "EmptyColumns": [
+      "Column10"
+    ],
+    "RemoveDuplicates": true,
+    "Culture": "fr-FR",
+    "Numbers": [],
+    "Dates": [
+      {
+        "Column": "Date de création",
+        "Order": "DMY",
+        "Separator": "/"
+      },
+      {
+        "Column": "Date relance",
+        "Order": "DMY",
+        "Separator": "/"
+      }
+    ],
+    "Types": [
+      {
+        "Column": "Code client",
+        "Type": "text"
+      },
+      {
+        "Column": "Nom",
+        "Type": "text"
+      },
+      {
+        "Column": "Code postal",
+        "Type": "text"
+      },
+      {
+        "Column": "Ville",
+        "Type": "text"
+      },
+      {
+        "Column": "Date de création",
+        "Type": "date"
+      },
+      {
+        "Column": "Date relance",
+        "Type": "date"
+      },
+      {
+        "Column": "Montant HT",
+        "Type": "text"
+      },
+      {
+        "Column": "SIRET",
+        "Type": "text"
+      },
+      {
+        "Column": "Téléphone",
+        "Type": "text"
+      },
+      {
+        "Column": "Email",
+        "Type": "text"
+      },
+      {
+        "Column": "Code client_1",
+        "Type": "text"
+      }
+    ]
+  }
+}
