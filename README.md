@@ -49,7 +49,8 @@ Le script M compare les valeurs d'origine des en-têtes. Si une valeur numériqu
 0,0001 en valeur absolue (hors zéro) ou atteint 10^21, Power Query peut écrire le nom de la colonne
 différemment. Utilisez des en-têtes en texte si leur orthographe doit rester identique. Sans ligne
 d'en-tête, seuls les exports XLSX et CSV sont proposés, car le script ne pourrait pas détecter une
-permutation de colonnes.
+permutation de colonnes. Deux colonnes dont l'en-tête est identique ou vide dans le fichier
+source peuvent échanger leur place sans que le script s'arrête : donnez-leur des en-têtes distincts.
 
 Le nettoyeur laisse une colonne en texte si la conversion d'un montant change sa valeur décimale.
 Le script M réutilise les choix du fichier initial. Si une nouvelle valeur très précise apparaît le
@@ -138,7 +139,8 @@ shows it, then pick the comma in the Delimiter list. Review the warnings before 
 The M script compares the original header values. For a nonzero numeric header with an absolute
 value below 0.0001 or at least 10^21, Power Query may spell the column name differently. Use text
 headers when the exact name matters. Without a header row, only XLSX and CSV exports are available
-because the script could not detect reordered columns.
+because the script could not detect reordered columns. Two columns whose source headers are identical
+or empty can swap places without stopping the script: give them distinct headers.
 
 The cleaner keeps a column as text if converting an amount would change its decimal value.
 The M script reuses the initial file's decisions. If a new high-precision amount appears next month
