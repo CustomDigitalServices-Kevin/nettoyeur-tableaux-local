@@ -1,0 +1,51 @@
+{
+  "fixture": "decale-dimension-fausse.xlsx",
+  "expected": "decale-dimension-fausse.xlsx.defaut.json",
+  "language": "fr",
+  "decisions": {
+    "Source": "xlsx",
+    "Sheet": "Decale",
+    "Delimiter": null,
+    "Encoding": null,
+    "FieldCount": null,
+    "RowsBeforeHeader": 2,
+    "OriginalHeader": [
+      null,
+      "Code",
+      "Nom",
+      null,
+      null
+    ],
+    "ColumnNames": [
+      "Column1",
+      "Code",
+      "Nom",
+      "Column4",
+      "Column5"
+    ],
+    "TrimEdges": true,
+    "ReplaceLineBreaks": false,
+    "CollapseSpaces": false,
+    "Codes": [],
+    "RemoveEmptyRows": true,
+    "EmptyColumns": [
+      "Column1",
+      "Column4",
+      "Column5"
+    ],
+    "RemoveDuplicates": false,
+    "Culture": "fr-FR",
+    "Numbers": [],
+    "Dates": [],
+    "Types": [
+      {
+        "Column": "Code",
+        "Type": "number"
+      },
+      {
+        "Column": "Nom",
+        "Type": "text"
+      }
+    ]
+  }
+}
