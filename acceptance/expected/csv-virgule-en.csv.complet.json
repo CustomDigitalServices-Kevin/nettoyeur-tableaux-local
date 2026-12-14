@@ -1,0 +1,166 @@
+{
+  "fixture": "csv-virgule-en.csv",
+  "encoding": "utf-8",
+  "separator": ",",
+  "headerRow": 1,
+  "dataLocale": "en-US",
+  "rules": {
+    "trimEdges": true,
+    "removeEmptyRows": true,
+    "removeEmptyColumns": true,
+    "protectCodes": true,
+    "removeDuplicates": true,
+    "harmonizeHeaders": true,
+    "collapseInnerSpaces": true,
+    "replaceInnerLineBreaks": true,
+    "convertNumbers": true,
+    "convertDates": true
+  },
+  "choices": {
+    "dateOrder": {
+      "Date": "MDY"
+    },
+    "numberColumns": [
+      "Amount"
+    ],
+    "irregularRowsConfirmed": true
+  },
+  "profileRows": 3,
+  "profile": {
+    "Code": {
+      "kind": "code",
+      "because": [
+        "leadingZero",
+        "headerKeyword"
+      ]
+    },
+    "Label": {
+      "kind": "text"
+    },
+    "Amount": {
+      "kind": "numberText",
+      "locale": "en-US"
+    },
+    "Date": {
+      "kind": "dateText",
+      "proposedOrder": "MDY",
+      "dmyOnly": 0,
+      "mdyOnly": 1,
+      "ambiguous": 2,
+      "sameInBothOrders": 0,
+      "needsChoice": true
+    },
+    "Column5": {
+      "kind": "text"
+    }
+  },
+  "output": {
+    "columns": [
+      "Code",
+      "Label",
+      "Amount",
+      "Date",
+      "Column5"
+    ],
+    "rows": [
+      {
+        "sourceRow": 2,
+        "cells": [
+          {
+            "t": "s",
+            "v": "01000"
+          },
+          {
+            "t": "s",
+            "v": "Smith, John"
+          },
+          {
+            "t": "n",
+            "v": 1234.56
+          },
+          {
+            "t": "d",
+            "v": "2025-03-04"
+          },
+          null
+        ]
+      },
+      {
+        "sourceRow": 3,
+        "cells": [
+          {
+            "t": "s",
+            "v": "06000"
+          },
+          {
+            "t": "s",
+            "v": "Doe"
+          },
+          {
+            "t": "n",
+            "v": 2000
+          },
+          {
+            "t": "d",
+            "v": "2025-04-13"
+          },
+          null
+        ]
+      },
+      {
+        "sourceRow": 4,
+        "cells": [
+          {
+            "t": "s",
+            "v": "75008"
+          },
+          {
+            "t": "s",
+            "v": "Roe"
+          },
+          {
+            "t": "n",
+            "v": 1234.56
+          },
+          {
+            "t": "d",
+            "v": "2025-05-06"
+          },
+          {
+            "t": "s",
+            "v": "extra"
+          }
+        ]
+      }
+    ]
+  },
+  "removedRows": [],
+  "counters": {
+    "emptyRowsRemoved": 0,
+    "emptyColumnsRemoved": 0,
+    "cellsTrimmed": 0,
+    "codesRecomposed": 0,
+    "duplicatesFound": 0,
+    "duplicatesRemoved": 0,
+    "duplicatesCreatedByCleaning": 0,
+    "headersRenamed": 0,
+    "cellsCollapsed": 0,
+    "numbersConverted": 3,
+    "datesConverted": 3
+  },
+  "flags": [
+    {
+      "column": "Code",
+      "flag": "codeColumn"
+    },
+    {
+      "column": null,
+      "flag": "irregularRow",
+      "sourceRow": 4,
+      "fields": 5,
+      "expectedFields": 4,
+      "confirmed": true
+    }
+  ],
+  "mustMatchPowerQuery": true
+}
