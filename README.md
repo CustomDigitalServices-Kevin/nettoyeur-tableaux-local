@@ -1,5 +1,7 @@
 # Nettoyeur de tableaux local
 
+Comment fonctionne l'outil : [article en français](https://www.custom-digital-services.com/blog/nettoyer-export-excel-csv-navigateur-power-query/?utm_source=github&utm_medium=readme&utm_campaign=nettoyeur-tableaux-local) · How it works: [English article](https://www.custom-digital-services.com/en-us/blog/nettoyer-export-excel-csv-navigateur-power-query/?utm_source=github&utm_medium=readme&utm_campaign=nettoyeur-tableaux-local)
+
 [Guide français](docs/guide-fr.md) · [English guide](docs/guide-en.md) · [English overview](#local-spreadsheet-cleaner)
 
 Préparez un export Excel ou CSV pour Power BI ou Power Apps dans votre navigateur.
