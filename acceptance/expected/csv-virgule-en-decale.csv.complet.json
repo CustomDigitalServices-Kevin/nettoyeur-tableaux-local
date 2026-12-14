@@ -1,0 +1,170 @@
+{
+  "fixture": "csv-virgule-en-decale.csv",
+  "encoding": "utf-8",
+  "separator": ",",
+  "headerRow": 1,
+  "dataLocale": "en-US",
+  "rules": {
+    "trimEdges": true,
+    "removeEmptyRows": true,
+    "removeEmptyColumns": true,
+    "protectCodes": true,
+    "removeDuplicates": true,
+    "harmonizeHeaders": true,
+    "collapseInnerSpaces": true,
+    "replaceInnerLineBreaks": true,
+    "convertNumbers": true,
+    "convertDates": true
+  },
+  "choices": {
+    "numberColumns": [
+      "Amount"
+    ],
+    "irregularRowsConfirmed": true
+  },
+  "profileRows": 3,
+  "profile": {
+    "Code": {
+      "kind": "code",
+      "because": [
+        "leadingZero",
+        "headerKeyword"
+      ]
+    },
+    "Label": {
+      "kind": "text"
+    },
+    "Amount": {
+      "kind": "numberText",
+      "locale": "en-US"
+    },
+    "Date": {
+      "kind": "incoherent",
+      "reason": "« 234.56 » (ligne 4) n'est pas une date",
+      "needsChoice": false
+    },
+    "Column5": {
+      "kind": "text"
+    }
+  },
+  "output": {
+    "columns": [
+      "Code",
+      "Label",
+      "Amount",
+      "Date",
+      "Column5"
+    ],
+    "rows": [
+      {
+        "sourceRow": 2,
+        "cells": [
+          {
+            "t": "s",
+            "v": "01000"
+          },
+          {
+            "t": "s",
+            "v": "Smith, John"
+          },
+          {
+            "t": "n",
+            "v": 1234.56
+          },
+          {
+            "t": "s",
+            "v": "03/04/2025"
+          },
+          null
+        ]
+      },
+      {
+        "sourceRow": 3,
+        "cells": [
+          {
+            "t": "s",
+            "v": "06000"
+          },
+          {
+            "t": "s",
+            "v": "Doe"
+          },
+          {
+            "t": "n",
+            "v": 2000
+          },
+          {
+            "t": "s",
+            "v": "04/13/2025"
+          },
+          null
+        ]
+      },
+      {
+        "sourceRow": 4,
+        "cells": [
+          {
+            "t": "s",
+            "v": "75008"
+          },
+          {
+            "t": "s",
+            "v": "Roe"
+          },
+          {
+            "t": "n",
+            "v": 1
+          },
+          {
+            "t": "s",
+            "v": "234.56"
+          },
+          {
+            "t": "s",
+            "v": "05/06/2025"
+          }
+        ]
+      }
+    ]
+  },
+  "removedRows": [],
+  "counters": {
+    "emptyRowsRemoved": 0,
+    "emptyColumnsRemoved": 0,
+    "cellsTrimmed": 0,
+    "codesRecomposed": 0,
+    "duplicatesFound": 0,
+    "duplicatesRemoved": 0,
+    "duplicatesCreatedByCleaning": 0,
+    "headersRenamed": 0,
+    "cellsCollapsed": 0,
+    "numbersConverted": 3,
+    "datesConverted": 0
+  },
+  "flags": [
+    {
+      "column": "Code",
+      "flag": "codeColumn"
+    },
+    {
+      "column": null,
+      "flag": "irregularRow",
+      "sourceRow": 4,
+      "fields": 5,
+      "expectedFields": 4,
+      "confirmed": true
+    },
+    {
+      "column": "Date",
+      "flag": "conversionBlocked",
+      "failing": [
+        {
+          "sourceRow": 4,
+          "value": "234.56"
+        }
+      ],
+      "note": "Ligne 4 irrégulière : « 1,234.56 » sans guillemets a décalé les champs. « Amount » vaut 1 sur cette ligne : à corriger dans la source."
+    }
+  ],
+  "mustMatchPowerQuery": true
+}
