@@ -1,0 +1,10 @@
+acceptance/
+acceptance-out/
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+.codex-run/
+vendor/
+package-lock.json
