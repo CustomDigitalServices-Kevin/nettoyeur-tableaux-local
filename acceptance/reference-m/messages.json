@@ -1,0 +1,54 @@
+{
+  "fr": {
+    "header": [
+      "Nettoyeur de tableaux local : script Power Query pour « {fixture} ».",
+      "Ce script rejoue les décisions prises sur ce fichier. À l'actualisation, il s'arrête avec un",
+      "message si le fichier ne correspond plus à ces décisions : en-tête différent, colonne supprimée",
+      "comme vide qui contient une valeur, valeur non convertible, ligne avec trop de champs.",
+      "Remplacez le chemin ci-dessous par celui de votre fichier."
+    ],
+    "folder": "C:\\Dossier\\",
+    "bodyLine": "---- Ne modifiez rien sous cette ligne : ces étapes appliquent les décisions ci-dessus. ----",
+    "messages": {
+      "Reason": "Nettoyeur de tableaux",
+      "Empty": "(vide)",
+      "UnknownCellError": "Erreur de cellule non reconnue : {0}",
+      "SheetNotFound": "Feuille « {0} » introuvable dans le fichier.",
+      "TooManyFields": "La ligne {0} du fichier a plus de {1} champs. Relancez le nettoyage sur ce fichier.",
+      "HeaderMissing": "Le fichier ne contient plus la ligne d'en-tête.",
+      "HeaderChanged": "La ligne d'en-tête a changé. Attendu : {0}. Lu : {1}. Relancez le nettoyage sur ce fichier.",
+      "NotAnInteger": "Colonne « {0} » : « {1} » n'est pas un code entier. Relancez le nettoyage sur ce fichier.",
+      "CodeTooLarge": "Colonne « {0} » : « {1} » dépasse 9 007 199 254 740 991 et ne peut pas être réécrit en code exact. Relancez le nettoyage sur ce fichier.",
+      "EmptyColumnFilled": "La colonne « {0} » était vide et contient maintenant une valeur. Relancez le nettoyage sur ce fichier.",
+      "NotANumber": "Colonne « {0} », ligne {1} des données : « {2} » n'est pas un nombre. Relancez le nettoyage sur ce fichier.",
+      "NotADate": "Colonne « {0} », ligne {1} des données : « {2} » n'est pas une date au format choisi. Relancez le nettoyage sur ce fichier.",
+      "UnknownType": "Type inconnu : {0}"
+    }
+  },
+  "en": {
+    "header": [
+      "Local spreadsheet cleaner: Power Query script for \"{fixture}\".",
+      "This script replays the decisions made on this file. On refresh, it stops with a message if the",
+      "file no longer matches these decisions: different header, column removed as empty that now holds",
+      "a value, value that cannot be converted, line with too many fields.",
+      "Replace the path below with the path of your file."
+    ],
+    "folder": "C:\\Folder\\",
+    "bodyLine": "---- Do not change anything below this line: these steps apply the decisions above. ----",
+    "messages": {
+      "Reason": "Local spreadsheet cleaner",
+      "Empty": "(empty)",
+      "UnknownCellError": "Unrecognized cell error: {0}",
+      "SheetNotFound": "Sheet \"{0}\" not found in the file.",
+      "TooManyFields": "Line {0} of the file has more than {1} fields. Run the cleaner again on this file.",
+      "HeaderMissing": "The file no longer contains the header row.",
+      "HeaderChanged": "The header row has changed. Expected: {0}. Found: {1}. Run the cleaner again on this file.",
+      "NotAnInteger": "Column \"{0}\": \"{1}\" is not a whole-number code. Run the cleaner again on this file.",
+      "CodeTooLarge": "Column \"{0}\": \"{1}\" is above 9,007,199,254,740,991 and cannot be rewritten as an exact code. Run the cleaner again on this file.",
+      "EmptyColumnFilled": "Column \"{0}\" was empty and now holds a value. Run the cleaner again on this file.",
+      "NotANumber": "Column \"{0}\", data row {1}: \"{2}\" is not a number. Run the cleaner again on this file.",
+      "NotADate": "Column \"{0}\", data row {1}: \"{2}\" is not a date in the chosen format. Run the cleaner again on this file.",
+      "UnknownType": "Unknown type: {0}"
+    }
+  }
+}
