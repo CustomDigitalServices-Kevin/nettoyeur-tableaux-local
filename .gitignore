@@ -1,0 +1,13 @@
+node_modules/
+dist/
+coverage/
+test-results/
+playwright-report/
+.ruff_cache/
+acceptance/.bench/
+*.log
+.env
+.env.*
+__pycache__/
+acceptance-out/
+.codex-run/
