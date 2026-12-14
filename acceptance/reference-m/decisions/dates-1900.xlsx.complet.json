@@ -1,0 +1,85 @@
+{
+  "fixture": "dates-1900.xlsx",
+  "expected": "dates-1900.xlsx.complet.json",
+  "language": "fr",
+  "decisions": {
+    "Source": "xlsx",
+    "Sheet": "Dates",
+    "Delimiter": null,
+    "Encoding": null,
+    "FieldCount": null,
+    "RowsBeforeHeader": 0,
+    "OriginalHeader": [
+      "Ref",
+      "Date mixte",
+      "Date ambiguë",
+      "Date série",
+      "Heure",
+      "Date heure",
+      "Année courte",
+      "Date invalide",
+      "Date ISO"
+    ],
+    "ColumnNames": [
+      "Ref",
+      "Date mixte",
+      "Date ambiguë",
+      "Date série",
+      "Heure",
+      "Date heure",
+      "Année courte",
+      "Date invalide",
+      "Date ISO"
+    ],
+    "TrimEdges": true,
+    "ReplaceLineBreaks": true,
+    "CollapseSpaces": true,
+    "Codes": [],
+    "RemoveEmptyRows": true,
+    "EmptyColumns": [],
+    "RemoveDuplicates": true,
+    "Culture": "fr-FR",
+    "Numbers": [],
+    "Dates": [
+      {
+        "Column": "Date ambiguë",
+        "Order": "DMY",
+        "Separator": "/"
+      }
+    ],
+    "Types": [
+      {
+        "Column": "Ref",
+        "Type": "text"
+      },
+      {
+        "Column": "Date mixte",
+        "Type": "text"
+      },
+      {
+        "Column": "Date ambiguë",
+        "Type": "date"
+      },
+      {
+        "Column": "Date série",
+        "Type": "date"
+      },
+      {
+        "Column": "Date heure",
+        "Type": "datetime"
+      },
+      {
+        "Column": "Année courte",
+        "Type": "text"
+      },
+      {
+        "Column": "Date invalide",
+        "Type": "text"
+      },
+      {
+        "Column": "Date ISO",
+        "Type": "text"
+      }
+    ]
+  }
+}
