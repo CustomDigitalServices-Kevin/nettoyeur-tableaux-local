@@ -1,0 +1,59 @@
+{
+  "fixture": "formules.xlsx",
+  "expected": "formules.xlsx.defaut.json",
+  "language": "fr",
+  "decisions": {
+    "Source": "xlsx",
+    "Sheet": "Formules",
+    "Delimiter": null,
+    "Encoding": null,
+    "FieldCount": null,
+    "RowsBeforeHeader": 0,
+    "OriginalHeader": [
+      "A",
+      "Double",
+      "Erreur",
+      "Booléen",
+      "Texte formule"
+    ],
+    "ColumnNames": [
+      "A",
+      "Double",
+      "Erreur",
+      "Booléen",
+      "Texte formule"
+    ],
+    "TrimEdges": true,
+    "ReplaceLineBreaks": false,
+    "CollapseSpaces": false,
+    "Codes": [],
+    "RemoveEmptyRows": true,
+    "EmptyColumns": [],
+    "RemoveDuplicates": false,
+    "Culture": "fr-FR",
+    "Numbers": [],
+    "Dates": [],
+    "Types": [
+      {
+        "Column": "A",
+        "Type": "number"
+      },
+      {
+        "Column": "Double",
+        "Type": "number"
+      },
+      {
+        "Column": "Erreur",
+        "Type": "text"
+      },
+      {
+        "Column": "Booléen",
+        "Type": "logical"
+      },
+      {
+        "Column": "Texte formule",
+        "Type": "text"
+      }
+    ]
+  }
+}
