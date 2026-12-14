@@ -1,0 +1,98 @@
+{
+  "fixture": "entetes.xlsx",
+  "sheet": "Noms",
+  "headerRow": 1,
+  "dataLocale": "fr-FR",
+  "rules": {
+    "trimEdges": true,
+    "removeEmptyRows": true,
+    "removeEmptyColumns": true,
+    "protectCodes": true,
+    "removeDuplicates": false,
+    "harmonizeHeaders": false,
+    "collapseInnerSpaces": false,
+    "replaceInnerLineBreaks": false,
+    "convertNumbers": false,
+    "convertDates": false
+  },
+  "choices": {},
+  "profileRows": 1,
+  "profile": {
+    "Column2": {
+      "kind": "text"
+    },
+    "Column2_1": {
+      "kind": "text"
+    },
+    "Nom": {
+      "kind": "text"
+    },
+    "Nom_2": {
+      "kind": "text"
+    },
+    "Nom_1": {
+      "kind": "text"
+    },
+    " Nom": {
+      "kind": "text"
+    }
+  },
+  "output": {
+    "columns": [
+      "Column2",
+      "Column2_1",
+      "Nom",
+      "Nom_2",
+      "Nom_1",
+      " Nom"
+    ],
+    "rows": [
+      {
+        "sourceRow": 2,
+        "cells": [
+          {
+            "t": "s",
+            "v": "a"
+          },
+          {
+            "t": "s",
+            "v": "b"
+          },
+          {
+            "t": "s",
+            "v": "c"
+          },
+          {
+            "t": "s",
+            "v": "d"
+          },
+          {
+            "t": "s",
+            "v": "e"
+          },
+          {
+            "t": "s",
+            "v": "f"
+          }
+        ]
+      }
+    ]
+  },
+  "removedRows": [],
+  "counters": {
+    "emptyRowsRemoved": 0,
+    "emptyColumnsRemoved": 0,
+    "cellsTrimmed": 0,
+    "codesRecomposed": 0,
+    "duplicatesFound": 0,
+    "duplicatesRemoved": 0,
+    "duplicatesCreatedByCleaning": 0,
+    "headersRenamed": 0,
+    "cellsCollapsed": 0,
+    "lineBreaksReplaced": 0,
+    "numbersConverted": 0,
+    "datesConverted": 0
+  },
+  "flags": [],
+  "mustMatchPowerQuery": true
+}
