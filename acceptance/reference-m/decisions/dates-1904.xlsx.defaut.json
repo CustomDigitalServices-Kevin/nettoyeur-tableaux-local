@@ -1,0 +1,41 @@
+{
+  "fixture": "dates-1904.xlsx",
+  "expected": "dates-1904.xlsx.defaut.json",
+  "language": "en",
+  "decisions": {
+    "Source": "xlsx",
+    "Sheet": "Dates1904",
+    "Delimiter": null,
+    "Encoding": null,
+    "FieldCount": null,
+    "RowsBeforeHeader": 0,
+    "OriginalHeader": [
+      "Ref",
+      "Date"
+    ],
+    "ColumnNames": [
+      "Ref",
+      "Date"
+    ],
+    "TrimEdges": true,
+    "ReplaceLineBreaks": false,
+    "CollapseSpaces": false,
+    "Codes": [],
+    "RemoveEmptyRows": true,
+    "EmptyColumns": [],
+    "RemoveDuplicates": false,
+    "Culture": "en-US",
+    "Numbers": [],
+    "Dates": [],
+    "Types": [
+      {
+        "Column": "Ref",
+        "Type": "text"
+      },
+      {
+        "Column": "Date",
+        "Type": "date"
+      }
+    ]
+  }
+}
