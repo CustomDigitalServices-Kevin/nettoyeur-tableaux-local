@@ -1,0 +1,41 @@
+{
+  "fixture": "unicode.xlsx",
+  "expected": "unicode.xlsx.defaut.json",
+  "language": "fr",
+  "decisions": {
+    "Source": "xlsx",
+    "Sheet": "Unicode",
+    "Delimiter": null,
+    "Encoding": null,
+    "FieldCount": null,
+    "RowsBeforeHeader": 0,
+    "OriginalHeader": [
+      "Cas",
+      "Valeur"
+    ],
+    "ColumnNames": [
+      "Cas",
+      "Valeur"
+    ],
+    "TrimEdges": true,
+    "ReplaceLineBreaks": false,
+    "CollapseSpaces": false,
+    "Codes": [],
+    "RemoveEmptyRows": true,
+    "EmptyColumns": [],
+    "RemoveDuplicates": false,
+    "Culture": "fr-FR",
+    "Numbers": [],
+    "Dates": [],
+    "Types": [
+      {
+        "Column": "Cas",
+        "Type": "text"
+      },
+      {
+        "Column": "Valeur",
+        "Type": "text"
+      }
+    ]
+  }
+}
