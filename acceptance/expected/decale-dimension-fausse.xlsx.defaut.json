@@ -1,0 +1,93 @@
+{
+  "fixture": "decale-dimension-fausse.xlsx",
+  "sheet": "Decale",
+  "headerRow": 3,
+  "dataLocale": "fr-FR",
+  "rules": {
+    "trimEdges": true,
+    "removeEmptyRows": true,
+    "removeEmptyColumns": true,
+    "protectCodes": true,
+    "removeDuplicates": false,
+    "harmonizeHeaders": false,
+    "collapseInnerSpaces": false,
+    "replaceInnerLineBreaks": false,
+    "convertNumbers": false,
+    "convertDates": false
+  },
+  "choices": {},
+  "profileRows": 2,
+  "profile": {
+    "Column1": {
+      "kind": "empty"
+    },
+    "Code": {
+      "kind": "number"
+    },
+    "Nom": {
+      "kind": "text"
+    },
+    "Column4": {
+      "kind": "empty"
+    },
+    "Column5": {
+      "kind": "empty"
+    }
+  },
+  "output": {
+    "columns": [
+      "Code",
+      "Nom"
+    ],
+    "rows": [
+      {
+        "sourceRow": 4,
+        "cells": [
+          {
+            "t": "n",
+            "v": 1
+          },
+          {
+            "t": "s",
+            "v": "a"
+          }
+        ]
+      },
+      {
+        "sourceRow": 5,
+        "cells": [
+          {
+            "t": "n",
+            "v": 2
+          },
+          {
+            "t": "s",
+            "v": "b"
+          }
+        ]
+      }
+    ]
+  },
+  "removedRows": [],
+  "counters": {
+    "emptyRowsRemoved": 0,
+    "emptyColumnsRemoved": 3,
+    "cellsTrimmed": 0,
+    "codesRecomposed": 0,
+    "duplicatesFound": 0,
+    "duplicatesRemoved": 0,
+    "duplicatesCreatedByCleaning": 0,
+    "headersRenamed": 0,
+    "cellsCollapsed": 0,
+    "lineBreaksReplaced": 0,
+    "numbersConverted": 0,
+    "datesConverted": 0
+  },
+  "flags": [
+    {
+      "column": "Code",
+      "flag": "possibleCode"
+    }
+  ],
+  "mustMatchPowerQuery": true
+}
