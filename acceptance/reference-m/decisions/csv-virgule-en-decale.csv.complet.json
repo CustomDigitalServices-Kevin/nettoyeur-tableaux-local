@@ -1,0 +1,69 @@
+{
+  "fixture": "csv-virgule-en-decale.csv",
+  "expected": "csv-virgule-en-decale.csv.complet.json",
+  "language": "en",
+  "decisions": {
+    "Source": "csv",
+    "Sheet": null,
+    "Delimiter": ",",
+    "Encoding": 65001,
+    "FieldCount": 5,
+    "RowsBeforeHeader": 0,
+    "OriginalHeader": [
+      "Code",
+      "Label",
+      "Amount",
+      "Date",
+      ""
+    ],
+    "ColumnNames": [
+      "Code",
+      "Label",
+      "Amount",
+      "Date",
+      "Column5"
+    ],
+    "TrimEdges": true,
+    "ReplaceLineBreaks": true,
+    "CollapseSpaces": true,
+    "Codes": [
+      {
+        "Column": "Code",
+        "Width": null
+      }
+    ],
+    "RemoveEmptyRows": true,
+    "EmptyColumns": [],
+    "RemoveDuplicates": true,
+    "Culture": "en-US",
+    "Numbers": [
+      {
+        "Column": "Amount",
+        "Culture": "en-US"
+      }
+    ],
+    "Dates": [],
+    "Types": [
+      {
+        "Column": "Code",
+        "Type": "text"
+      },
+      {
+        "Column": "Label",
+        "Type": "text"
+      },
+      {
+        "Column": "Amount",
+        "Type": "number"
+      },
+      {
+        "Column": "Date",
+        "Type": "text"
+      },
+      {
+        "Column": "Column5",
+        "Type": "text"
+      }
+    ]
+  }
+}
