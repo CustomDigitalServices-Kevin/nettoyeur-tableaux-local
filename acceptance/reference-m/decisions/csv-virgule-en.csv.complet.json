@@ -1,0 +1,75 @@
+{
+  "fixture": "csv-virgule-en.csv",
+  "expected": "csv-virgule-en.csv.complet.json",
+  "language": "en",
+  "decisions": {
+    "Source": "csv",
+    "Sheet": null,
+    "Delimiter": ",",
+    "Encoding": 65001,
+    "FieldCount": 5,
+    "RowsBeforeHeader": 0,
+    "OriginalHeader": [
+      "Code",
+      "Label",
+      "Amount",
+      "Date",
+      ""
+    ],
+    "ColumnNames": [
+      "Code",
+      "Label",
+      "Amount",
+      "Date",
+      "Column5"
+    ],
+    "TrimEdges": true,
+    "ReplaceLineBreaks": true,
+    "CollapseSpaces": true,
+    "Codes": [
+      {
+        "Column": "Code",
+        "Width": null
+      }
+    ],
+    "RemoveEmptyRows": true,
+    "EmptyColumns": [],
+    "RemoveDuplicates": true,
+    "Culture": "en-US",
+    "Numbers": [
+      {
+        "Column": "Amount",
+        "Culture": "en-US"
+      }
+    ],
+    "Dates": [
+      {
+        "Column": "Date",
+        "Order": "MDY",
+        "Separator": "/"
+      }
+    ],
+    "Types": [
+      {
+        "Column": "Code",
+        "Type": "text"
+      },
+      {
+        "Column": "Label",
+        "Type": "text"
+      },
+      {
+        "Column": "Amount",
+        "Type": "number"
+      },
+      {
+        "Column": "Date",
+        "Type": "date"
+      },
+      {
+        "Column": "Column5",
+        "Type": "text"
+      }
+    ]
+  }
+}
