@@ -1,0 +1,65 @@
+{
+  "fixture": "entetes.xlsx",
+  "expected": "entetes.xlsx.noms.defaut.json",
+  "language": "fr",
+  "decisions": {
+    "Source": "xlsx",
+    "Sheet": "Noms",
+    "Delimiter": null,
+    "Encoding": null,
+    "FieldCount": null,
+    "RowsBeforeHeader": 0,
+    "OriginalHeader": [
+      "Column2",
+      null,
+      "Nom",
+      "Nom",
+      "Nom_1",
+      " Nom"
+    ],
+    "ColumnNames": [
+      "Column2",
+      "Column2_1",
+      "Nom",
+      "Nom_2",
+      "Nom_1",
+      " Nom"
+    ],
+    "TrimEdges": true,
+    "ReplaceLineBreaks": false,
+    "CollapseSpaces": false,
+    "Codes": [],
+    "RemoveEmptyRows": true,
+    "EmptyColumns": [],
+    "RemoveDuplicates": false,
+    "Culture": "fr-FR",
+    "Numbers": [],
+    "Dates": [],
+    "Types": [
+      {
+        "Column": "Column2",
+        "Type": "text"
+      },
+      {
+        "Column": "Column2_1",
+        "Type": "text"
+      },
+      {
+        "Column": "Nom",
+        "Type": "text"
+      },
+      {
+        "Column": "Nom_2",
+        "Type": "text"
+      },
+      {
+        "Column": "Nom_1",
+        "Type": "text"
+      },
+      {
+        "Column": " Nom",
+        "Type": "text"
+      }
+    ]
+  }
+}
