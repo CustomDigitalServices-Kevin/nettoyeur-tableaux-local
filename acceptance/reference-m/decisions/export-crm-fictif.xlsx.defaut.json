@@ -1,0 +1,104 @@
+{
+  "fixture": "export-crm-fictif.xlsx",
+  "expected": "export-crm-fictif.xlsx.defaut.json",
+  "language": "fr",
+  "decisions": {
+    "Source": "xlsx",
+    "Sheet": "Export CRM",
+    "Delimiter": null,
+    "Encoding": null,
+    "FieldCount": null,
+    "RowsBeforeHeader": 2,
+    "OriginalHeader": [
+      " Code client",
+      "Nom  ",
+      "Code postal",
+      "Ville",
+      "Date de création",
+      "Date relance",
+      "Montant HT",
+      "SIRET",
+      "Téléphone",
+      null,
+      "Email",
+      "Code client"
+    ],
+    "ColumnNames": [
+      " Code client",
+      "Nom  ",
+      "Code postal",
+      "Ville",
+      "Date de création",
+      "Date relance",
+      "Montant HT",
+      "SIRET",
+      "Téléphone",
+      "Column10",
+      "Email",
+      "Code client"
+    ],
+    "TrimEdges": true,
+    "ReplaceLineBreaks": false,
+    "CollapseSpaces": false,
+    "Codes": [
+      {
+        "Column": "Code postal",
+        "Width": 5
+      },
+      {
+        "Column": "SIRET",
+        "Width": null
+      }
+    ],
+    "RemoveEmptyRows": true,
+    "EmptyColumns": [
+      "Column10"
+    ],
+    "RemoveDuplicates": false,
+    "Culture": "fr-FR",
+    "Numbers": [],
+    "Dates": [],
+    "Types": [
+      {
+        "Column": " Code client",
+        "Type": "text"
+      },
+      {
+        "Column": "Nom  ",
+        "Type": "text"
+      },
+      {
+        "Column": "Code postal",
+        "Type": "text"
+      },
+      {
+        "Column": "Ville",
+        "Type": "text"
+      },
+      {
+        "Column": "Date de création",
+        "Type": "text"
+      },
+      {
+        "Column": "Date relance",
+        "Type": "text"
+      },
+      {
+        "Column": "SIRET",
+        "Type": "text"
+      },
+      {
+        "Column": "Téléphone",
+        "Type": "text"
+      },
+      {
+        "Column": "Email",
+        "Type": "text"
+      },
+      {
+        "Column": "Code client",
+        "Type": "text"
+      }
+    ]
+  }
+}
