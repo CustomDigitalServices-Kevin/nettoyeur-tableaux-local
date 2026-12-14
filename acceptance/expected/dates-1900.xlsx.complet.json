@@ -1,0 +1,376 @@
+{
+  "fixture": "dates-1900.xlsx",
+  "sheet": "Dates",
+  "headerRow": 1,
+  "dataLocale": "fr-FR",
+  "rules": {
+    "trimEdges": true,
+    "removeEmptyRows": true,
+    "removeEmptyColumns": true,
+    "protectCodes": true,
+    "removeDuplicates": true,
+    "harmonizeHeaders": true,
+    "collapseInnerSpaces": true,
+    "replaceInnerLineBreaks": true,
+    "convertNumbers": true,
+    "convertDates": true
+  },
+  "choices": {
+    "dateOrder": {
+      "Date ambiguë": "DMY"
+    }
+  },
+  "profileRows": 4,
+  "profile": {
+    "Ref": {
+      "kind": "text"
+    },
+    "Date mixte": {
+      "kind": "incoherent",
+      "reason": "« 13/04/2025 » (JJ/MM) et « 04/13/2025 » (MM/JJ) dans la même colonne",
+      "needsChoice": false
+    },
+    "Date ambiguë": {
+      "kind": "dateText",
+      "proposedOrder": null,
+      "dmyOnly": 0,
+      "mdyOnly": 0,
+      "ambiguous": 4,
+      "sameInBothOrders": 0,
+      "needsChoice": true
+    },
+    "Date série": {
+      "kind": "date"
+    },
+    "Heure": {
+      "kind": "time"
+    },
+    "Date heure": {
+      "kind": "dateTime"
+    },
+    "Année courte": {
+      "kind": "text",
+      "note": "année sur deux chiffres : jamais convertie"
+    },
+    "Date invalide": {
+      "kind": "incoherent",
+      "reason": "« 31/02/2025 », « 30/02/2024 » et « 29/02/2025 » ne sont pas des dates",
+      "needsChoice": false
+    },
+    "Date ISO": {
+      "kind": "incoherent",
+      "reason": "« 2025-13-01 » n'est pas une date",
+      "needsChoice": false
+    }
+  },
+  "output": {
+    "columns": [
+      "Ref",
+      "Date mixte",
+      "Date ambiguë",
+      "Date série",
+      "Heure",
+      "Date heure",
+      "Année courte",
+      "Date invalide",
+      "Date ISO"
+    ],
+    "rows": [
+      {
+        "sourceRow": 2,
+        "cells": [
+          {
+            "t": "s",
+            "v": "R1"
+          },
+          {
+            "t": "s",
+            "v": "13/04/2025"
+          },
+          {
+            "t": "d",
+            "v": "2025-04-03"
+          },
+          {
+            "t": "d",
+            "v": "2025-04-03"
+          },
+          {
+            "t": "n",
+            "v": 0.5,
+            "z": "hh:mm"
+          },
+          {
+            "t": "d",
+            "v": "2025-04-03T18:00"
+          },
+          {
+            "t": "s",
+            "v": "03/04/25"
+          },
+          {
+            "t": "s",
+            "v": "31/02/2025"
+          },
+          {
+            "t": "s",
+            "v": "2025-04-03"
+          }
+        ]
+      },
+      {
+        "sourceRow": 3,
+        "cells": [
+          {
+            "t": "s",
+            "v": "R2"
+          },
+          {
+            "t": "s",
+            "v": "03/04/2025"
+          },
+          {
+            "t": "d",
+            "v": "2025-06-05"
+          },
+          {
+            "t": "d",
+            "v": "1900-02-28"
+          },
+          {
+            "t": "n",
+            "v": 0.25,
+            "z": "hh:mm"
+          },
+          {
+            "t": "d",
+            "v": "2025-04-04T12:00"
+          },
+          {
+            "t": "s",
+            "v": "13/04/25"
+          },
+          {
+            "t": "s",
+            "v": "30/02/2024"
+          },
+          {
+            "t": "s",
+            "v": "2025-12-25"
+          }
+        ]
+      },
+      {
+        "sourceRow": 4,
+        "cells": [
+          {
+            "t": "s",
+            "v": "R3"
+          },
+          {
+            "t": "s",
+            "v": "04/13/2025"
+          },
+          {
+            "t": "d",
+            "v": "2025-08-07"
+          },
+          {
+            "t": "n",
+            "v": 60,
+            "z": "dd/mm/yyyy"
+          },
+          {
+            "t": "n",
+            "v": 0.75,
+            "z": "hh:mm"
+          },
+          {
+            "t": "d",
+            "v": "2025-04-05T06:00"
+          },
+          {
+            "t": "s",
+            "v": "01/01/99"
+          },
+          {
+            "t": "s",
+            "v": "29/02/2024"
+          },
+          {
+            "t": "s",
+            "v": "2024-02-29"
+          }
+        ]
+      },
+      {
+        "sourceRow": 5,
+        "cells": [
+          {
+            "t": "s",
+            "v": "R4"
+          },
+          {
+            "t": "s",
+            "v": "25/12/2024"
+          },
+          {
+            "t": "d",
+            "v": "2025-03-02"
+          },
+          {
+            "t": "d",
+            "v": "1900-03-01"
+          },
+          {
+            "t": "n",
+            "v": 1.5,
+            "z": "[h]:mm"
+          },
+          {
+            "t": "d",
+            "v": "2025-04-06T00:00"
+          },
+          {
+            "t": "s",
+            "v": "12/12/12"
+          },
+          {
+            "t": "s",
+            "v": "29/02/2025"
+          },
+          {
+            "t": "s",
+            "v": "2025-13-01"
+          }
+        ]
+      }
+    ]
+  },
+  "removedRows": [],
+  "counters": {
+    "emptyRowsRemoved": 0,
+    "emptyColumnsRemoved": 0,
+    "cellsTrimmed": 0,
+    "codesRecomposed": 0,
+    "duplicatesFound": 0,
+    "duplicatesRemoved": 0,
+    "duplicatesCreatedByCleaning": 0,
+    "headersRenamed": 0,
+    "cellsCollapsed": 0,
+    "lineBreaksReplaced": 0,
+    "numbersConverted": 0,
+    "datesConverted": 4
+  },
+  "flags": [
+    {
+      "column": "Date mixte",
+      "flag": "conversionBlocked",
+      "reason": "mixedDateOrders",
+      "failing": [
+        {
+          "sourceRow": 2,
+          "value": "13/04/2025"
+        },
+        {
+          "sourceRow": 4,
+          "value": "04/13/2025"
+        }
+      ]
+    },
+    {
+      "column": "Date série",
+      "flag": "fictitiousDate",
+      "sourceRow": 4
+    },
+    {
+      "column": "Date série",
+      "flag": "mNotEquivalent",
+      "reason": "fictitiousDate"
+    },
+    {
+      "column": "Heure",
+      "flag": "mNotEquivalent",
+      "reason": "timeOfDay"
+    },
+    {
+      "column": "Année courte",
+      "flag": "twoDigitYear",
+      "cells": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "column": "Date invalide",
+      "flag": "conversionBlocked",
+      "reason": "invalidDates",
+      "failing": [
+        {
+          "sourceRow": 2,
+          "value": "31/02/2025"
+        },
+        {
+          "sourceRow": 3,
+          "value": "30/02/2024"
+        },
+        {
+          "sourceRow": 5,
+          "value": "29/02/2025"
+        }
+      ]
+    },
+    {
+      "column": "Date ISO",
+      "flag": "conversionBlocked",
+      "reason": "invalidDates",
+      "failing": [
+        {
+          "sourceRow": 5,
+          "value": "2025-13-01"
+        }
+      ]
+    }
+  ],
+  "powerQueryOverrides": [
+    {
+      "sourceRow": 4,
+      "column": "Date série",
+      "m": {
+        "t": "d",
+        "v": "1900-03-01"
+      },
+      "reason": "fictitiousDate"
+    },
+    {
+      "sourceRow": 2,
+      "column": "Heure",
+      "m": {
+        "t": "d",
+        "v": "1899-12-31T12:00"
+      },
+      "reason": "timeOfDay"
+    },
+    {
+      "sourceRow": 3,
+      "column": "Heure",
+      "m": {
+        "t": "d",
+        "v": "1899-12-31T06:00"
+      },
+      "reason": "timeOfDay"
+    },
+    {
+      "sourceRow": 4,
+      "column": "Heure",
+      "m": {
+        "t": "d",
+        "v": "1899-12-31T18:00"
+      },
+      "reason": "timeOfDay"
+    }
+  ],
+  "mustMatchPowerQuery": true
+}
