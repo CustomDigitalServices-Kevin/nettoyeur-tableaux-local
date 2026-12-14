@@ -1,0 +1,127 @@
+{
+  "fixture": "formules.xlsx",
+  "sheet": "Formules",
+  "headerRow": 1,
+  "dataLocale": "fr-FR",
+  "rules": {
+    "trimEdges": true,
+    "removeEmptyRows": true,
+    "removeEmptyColumns": true,
+    "protectCodes": true,
+    "removeDuplicates": false,
+    "harmonizeHeaders": false,
+    "collapseInnerSpaces": false,
+    "replaceInnerLineBreaks": false,
+    "convertNumbers": false,
+    "convertDates": false
+  },
+  "choices": {},
+  "profileRows": 2,
+  "profile": {
+    "A": {
+      "kind": "number"
+    },
+    "Double": {
+      "kind": "number",
+      "note": "formule, format 0 : pas un code"
+    },
+    "Erreur": {
+      "kind": "text",
+      "errorValues": 2
+    },
+    "Booléen": {
+      "kind": "boolean"
+    },
+    "Texte formule": {
+      "kind": "text"
+    }
+  },
+  "output": {
+    "columns": [
+      "A",
+      "Double",
+      "Erreur",
+      "Booléen",
+      "Texte formule"
+    ],
+    "rows": [
+      {
+        "sourceRow": 2,
+        "cells": [
+          {
+            "t": "n",
+            "v": 10
+          },
+          {
+            "t": "n",
+            "v": 20
+          },
+          {
+            "t": "s",
+            "v": "#N/A"
+          },
+          {
+            "t": "b",
+            "v": true
+          },
+          {
+            "t": "s",
+            "v": "x10"
+          }
+        ]
+      },
+      {
+        "sourceRow": 3,
+        "cells": [
+          {
+            "t": "n",
+            "v": 20
+          },
+          {
+            "t": "n",
+            "v": 40
+          },
+          {
+            "t": "s",
+            "v": "#DIV/0!"
+          },
+          {
+            "t": "b",
+            "v": false
+          },
+          {
+            "t": "s",
+            "v": "y20"
+          }
+        ]
+      }
+    ]
+  },
+  "removedRows": [],
+  "counters": {
+    "emptyRowsRemoved": 0,
+    "emptyColumnsRemoved": 0,
+    "cellsTrimmed": 0,
+    "codesRecomposed": 0,
+    "duplicatesFound": 0,
+    "duplicatesRemoved": 0
+  },
+  "flags": [
+    {
+      "column": "Erreur",
+      "flag": "errorValues",
+      "count": 2,
+      "cells": [
+        {
+          "sourceRow": 2,
+          "value": "#N/A"
+        },
+        {
+          "sourceRow": 3,
+          "value": "#DIV/0!"
+        }
+      ]
+    }
+  ],
+  "mustMatchPowerQuery": true
+}
