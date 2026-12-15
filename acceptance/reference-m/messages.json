@@ -22,6 +22,8 @@
       "EmptyColumnFilled": "La colonne « {0} » était vide et contient maintenant une valeur. Relancez le nettoyage sur ce fichier.",
       "NotANumber": "Colonne « {0} », ligne {1} des données : « {2} » n'est pas un nombre. Relancez le nettoyage sur ce fichier.",
       "NotADate": "Colonne « {0} », ligne {1} des données : « {2} » n'est pas une date au format choisi. Relancez le nettoyage sur ce fichier.",
+      "LeadingZeros": "La colonne « {0} » contient des zéros initiaux. Choisissez son type dans le nettoyeur.",
+      "AmbiguousDuplicates": "La colonne mélange des heures, des durées ou des nombres. Power Query risque de supprimer des lignes distinctes. Désactivez le dédoublonnage pour les conserver.",
       "UnknownType": "Type inconnu : {0}"
     }
   },
@@ -48,6 +50,8 @@
       "EmptyColumnFilled": "Column \"{0}\" was empty and now holds a value. Run the cleaner again on this file.",
       "NotANumber": "Column \"{0}\", data row {1}: \"{2}\" is not a number. Run the cleaner again on this file.",
       "NotADate": "Column \"{0}\", data row {1}: \"{2}\" is not a date in the chosen format. Run the cleaner again on this file.",
+      "LeadingZeros": "Column \"{0}\" contains leading zeros. Choose its type in the cleaner.",
+      "AmbiguousDuplicates": "The column mixes times, durations or numbers. Power Query could remove distinct rows. Turn off duplicate removal to keep them.",
       "UnknownType": "Unknown type: {0}"
     }
   }
