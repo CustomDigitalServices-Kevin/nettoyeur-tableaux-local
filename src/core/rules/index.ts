@@ -53,8 +53,8 @@ export function clean(grid: Grid, settings: Settings, language: Language = "fr")
   const result = initialize(grid, settings);
   const rows = prepare(grid, result, settings);
   const textAfterDuplicates = protect(rows, result, settings, messages);
-  const { data, retained } = prune(rows, grid, result, settings);
-  for (const i of textAfterDuplicates) asText(data, i, settings.dataLocale);
+  const { data, retained } = prune(rows, grid, result, settings, new Set(textAfterDuplicates));
+  for (const i of textAfterDuplicates) asText(data, i, result);
   const irregular = new Set<number>();
   for (const warning of result.flags) {
     if (warning.flag === "irregularRow" && warning.sourceRow) irregular.add(warning.sourceRow);
