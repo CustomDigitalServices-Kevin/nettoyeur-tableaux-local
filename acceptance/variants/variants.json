@@ -108,6 +108,42 @@
     ]
   },
   {
+    "name": "en-n03-f-champ-en-trop",
+    "case": "csv-virgule-en.csv.complet",
+    "original": "csv-virgule-en.csv",
+    "fixture": "csv-virgule-en-n03-f.csv",
+    "mustContain": [
+      "Line 5 of the file has more than 5 fields"
+    ]
+  },
+  {
+    "name": "en-n03-far-champ-en-trop",
+    "case": "csv-virgule-en.csv.complet",
+    "original": "csv-virgule-en.csv",
+    "fixture": "csv-virgule-en-n03-far.csv",
+    "mustContain": [
+      "Line 5 of the file has more than 5 fields"
+    ]
+  },
+  {
+    "name": "en-n03-multi-champ-en-trop",
+    "case": "csv-virgule-en.csv.complet",
+    "original": "csv-virgule-en.csv",
+    "fixture": "csv-virgule-en-n03-multi.csv",
+    "mustContain": [
+      "Line 5 of the file has more than 5 fields"
+    ]
+  },
+  {
+    "name": "en-n03-quote-champ-en-trop",
+    "case": "csv-virgule-en.csv.complet",
+    "original": "csv-virgule-en.csv",
+    "fixture": "csv-virgule-en-n03-quote.csv",
+    "mustContain": [
+      "Line 5 of the file has more than 5 fields"
+    ]
+  },
+  {
     "name": "crm-mois-suivant",
     "case": "export-crm-fictif.xlsx.complet",
     "original": "export-crm-fictif.xlsx",
