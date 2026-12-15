@@ -60,6 +60,22 @@ def run_m(m_path: Path, out_path: Path, folder: Path) -> dict:
     return json.loads(out_path.read_text(encoding="utf-8-sig"))
 
 
+def check_original_reader(script: str, folder: Path) -> bool:
+    """Negative control for the far-field regression, using the original CSV reader."""
+    reader = (VARIANTS.parent / "n03-original-reader.m").read_text(encoding="utf-8")
+    original = script[:script.index("    Raw =")] + reader + script[script.index("    ErrorsAsText ="):]
+    path = folder / "n03-original-far.m"
+    path.write_text(original, encoding="utf-8")
+    out = run_m(path, path.with_suffix(".out.json"), VARIANTS.parent)
+    if out.get("error"):
+        print("Original reader unexpectedly stopped:", out["error"])
+        return False
+    last = [cell["v"] for cell in out["labeled"][-1]]
+    ok = len(last) == 5 and last[0] == "t:13001" and last[-1] == "t:x"
+    print("Original reader dropped the far field:", ok)
+    return ok
+
+
 def main() -> int:
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     out_dir = (
@@ -98,6 +114,8 @@ def main() -> int:
             m_text = (m_dir / f"{v['case']}.m").read_text(encoding="utf-8")
             for folder in ("C:\\Dossier\\", "C:\\Folder\\"):
                 m_text = m_text.replace(f'"{folder}{v["original"]}"', f'"{folder}{v["fixture"]}"')
+            if v["name"] == "en-n03-far-champ-en-trop":
+                failures += not check_original_reader(m_text, out_dir)
             m_path = out_dir / f"{v['name']}.m"
             m_path.write_text(m_text, encoding="utf-8")
             out = run_m(m_path, out_dir / f"{v['name']}.out.json", ROOT / "variants")
