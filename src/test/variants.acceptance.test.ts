@@ -37,7 +37,7 @@ const checks = [
   ["code-decimal", "Number.Round(v, 0) <> v", "NotAnInteger"],
   ["code-trop-grand", "v > 9007199254740991", "CodeTooLarge"],
   ["feuille-renommee", "Table.IsEmpty(Sheets)", "SheetNotFound"],
-  ["champ-en-trop", "Columns = Decisions[FieldCount] + 1", "TooManyFields"],
+  ["champ-en-trop", "Columns = Width", "TooManyFields"],
 ] as const;
 
 async function verifyDifference(variant: (typeof variants)[number], guard: string) {
@@ -54,6 +54,22 @@ async function verifyDifference(variant: (typeof variants)[number], guard: strin
     const count = decisions.FieldCount ?? Infinity;
     expect(grid.width).toBeGreaterThan(count);
     expect(rows.find((row) => (row.fields ?? 0) > count)?.sourceRow).toBe(5);
+    if (variant.name.startsWith("en-n03-")) {
+      const surplus = rows.find((row) => row.sourceRow === 5)?.cells.slice(count);
+      expect(surplus?.[0]?.v ?? "").toBe("");
+      expect(surplus?.at(-1)?.v).toBeTruthy();
+      if (variant.name.includes("-quote-")) {
+        expect(rows.at(-1)?.cells.map((c) => c?.v)).toEqual([
+          "13001",
+          'ab"c',
+          "5.00",
+          "06/07/2025",
+          "multi\nline",
+          undefined,
+          "x",
+        ]);
+      }
+    }
     return;
   }
   if (guard === "HeaderChanged") {
@@ -100,7 +116,10 @@ for (const variant of variants.filter((item) => item.mustContain.length > 0)) {
     expect(m).toContain("Stop(Messages[" + guard[2] + "]");
     if (guard[2] === "TooManyFields") {
       expect(m).toContain("if Extra >= 0 then Stop");
-      expect(m).toContain("Table.Column(Raw, Sentinel)");
+      expect(m).toContain("state[Quoted] or state[AtStart]");
+      expect(m).toContain("Columns = Width");
+      expect(m).toContain("Surplus = List.Skip(Table.ColumnNames(Raw), Decisions[FieldCount])");
+      expect(m).toContain("List.MatchesAny(Record.FieldValues(Record.SelectFields(row, Surplus))");
     }
   });
 }
