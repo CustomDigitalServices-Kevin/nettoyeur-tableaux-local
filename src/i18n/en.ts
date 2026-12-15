@@ -74,6 +74,8 @@ export const en: typeof fr = {
   confirm: "I checked the irregular rows and allow conversions.",
   suspended: "Number and date conversions are on hold until you confirm.",
   codeColumn: "Protected code",
+  leadingZeros:
+    "Leading zeros detected. Zeros are removed if conversion succeeds. Choose Text to keep them.",
   possibleCode: "Possible code. Choose text if needed.",
   mixedColumn: "Mixed numbers and text",
   conversionBlocked: "Conversion blocked",
@@ -89,6 +91,11 @@ export const en: typeof fr = {
   probableTotalRow: "Likely total row",
   codeWidths: "Mixed code widths. Power Query does not restore leading zeros on numbers.",
   timeOfDay: "Power Query attaches a time of day to 1899-12-31.",
+  fractionalTimeText: "Power Query returns times with fractional seconds as text.",
+  mixedFormats:
+    "This column has several formats. Power Query uses its default format. Check the displayed values.",
+  ambiguousDuplicates:
+    "This column mixes times, durations or numbers. Power Query will stop the refresh if duplicate removal drops a row containing a number.",
   invalidNumbers: "Invalid numbers",
   invalidDates: "Invalid dates",
   before1900: "Date before January 1, 1900. The column stays as text.",

@@ -27,13 +27,19 @@ en fichiers plus petits en conservant les en-têtes.
 
 ## 3. Choisir les règles
 
-Gardez la protection des codes pour conserver les zéros de `01000`. Un nom évocateur seul déclenche
-une suggestion. Sélectionnez le verrou texte pour traiter une colonne d'entiers comme des identifiants.
+Sans conversion numérique, « 01000 » en texte peut côtoyer 1,5 en nombre. Si vous activez
+la conversion avec la protection des codes, cette colonne reste en texte. Le verrou Nombre
+ou la conversion sans protection supprime les zéros initiaux en cas de réussite.
+L'aperçu affiche l'avertissement en même temps que le résultat. Le verrou Nombre reste
+valable lors des actualisations suivantes.
+Un nom évocateur seul déclenche une suggestion.
+Le verrou Texte convertit aussi les dates, les heures, les durées et les booléens selon la locale des données.
 Les nombres qu'Excel a déjà arrondis au-delà de 15 chiffres significatifs ne peuvent pas être réparés.
 
 Activez au besoin la réduction des espaces, le remplacement des sauts de ligne et l'harmonisation des
 en-têtes. Les doublons sont comparés après le nettoyage des textes et des codes, avant les conversions.
-La première occurrence est conservée lorsque vous retirez les doublons.
+La première occurrence est conservée lorsque vous retirez les doublons. Une durée de 36 heures,
+une heure de la journée affichée `12:00` et le nombre `1,5` restent distincts.
 
 Pour l'exemple, activez les conversions de nombres et de dates. Choisissez JJ/MM/AAAA pour que
 `03/04/2025` devienne le 3 avril. Une valeur invalide bloque la conversion de toute sa colonne.
@@ -78,9 +84,21 @@ et dans le Journal du XLSX.
 Ouvrez une requête vide, collez le script dans l'éditeur avancé et remplacez
 `FilePath` par le chemin du fichier d'origine. Le script vérifie la structure et les conversions
 à chaque actualisation. En cas d'arrêt, vérifiez la cause indiquée et régénérez le script si la
-structure a changé. La série 60 devient le 1er mars 1900 dans Power Query, les heures seules prennent
-la date du 31 décembre 1899 et les largeurs de codes mélangées ne sont pas reproduites. Comparez alors
-les valeurs avec le XLSX avant l'import.
+structure a changé. Avec le verrou Texte, le nettoyeur conserve le 29/02/1900 fictif.
+Power Query lit la série 60 comme le 1er mars 1900 et peut associer les heures seules au
+31 décembre 1899. Le script garde les dates-heures complètes sans verrou Texte. Il restitue
+les heures seules avec fractions de seconde en texte si le format est uniforme.
+
+Le script contrôle les champs CSV en trop à partir de l'en-tête, même après un champ vide
+ou dans un enregistrement multiligne. Il signale la ligne du fichier.
+
+Power Query recharge le classeur modifié sans lire les formats de cellule. Le script reprend
+une largeur de code uniforme et le format unique d'une colonne verrouillée en Texte. Si les
+largeurs diffèrent, les zéros de remplissage peuvent disparaître. Si les formats diffèrent,
+le script utilise un format texte fixe qui peut révéler des parties masquées d'une date.
+Le nettoyeur signale ces écarts avant l'export. Si une colonne mélangeait heures, durées
+ou nombres à la génération, le script arrête le dédoublonnage lorsqu'il supprimerait une
+ligne contenant un nombre.
 
 ### Vérifier chaque nouvel export avec Power Query
 
@@ -90,7 +108,8 @@ différemment. Utilisez des en-têtes en texte si leur orthographe doit rester i
 d'en-tête, seuls les exports XLSX et CSV sont proposés, car le script ne pourrait pas détecter une
 permutation de colonnes.
 
-Le nettoyeur laisse une colonne en texte si la conversion d'un montant change sa valeur décimale.
+Le nettoyeur bloque les pertes de précision détectées et signale les entiers convertis au-delà de 2^53,
+même si la conversion est exacte.
 Le script M réutilise les choix du fichier initial. Si une nouvelle valeur très précise apparaît le
 mois suivant dans une colonne déjà convertie, `Number.From` peut l'arrondir sans avertissement.
 Repassez le fichier dans le nettoyeur avant l'actualisation pour contrôler ces montants.

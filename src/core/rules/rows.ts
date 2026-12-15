@@ -1,5 +1,7 @@
-import { boundedFormat, nativeCell } from "../dates/serial";
+import { nativeCell } from "../dates/serial";
+import { dateMask } from "../display";
 import type { Cell, Grid, Result, Row, Settings } from "../model";
+import { comparisonMask } from "./codes";
 import { cleanText, words } from "./text";
 
 function normalize(cell: Cell, grid: Grid, result: Result, settings: Settings): Cell {
@@ -7,10 +9,6 @@ function normalize(cell: Cell, grid: Grid, result: Result, settings: Settings): 
   if (cell?.t === "s") {
     const v = cleanText(cell.v, settings.rules, result.counters);
     return v ? { t: "s", v } : null;
-  }
-  if (cell?.t === "n" && cell.z) {
-    const z = boundedFormat(cell.z);
-    if (/^0{2,}$/u.test(z)) return z === cell.z ? cell : { ...cell, z };
   }
   return nativeCell(cell, grid.date1904);
 }
@@ -22,7 +20,19 @@ export function prepare(grid: Grid, result: Result, settings: Settings) {
   for (const row of grid.rows) {
     const { sourceRow, fields } = row;
     if (header && sourceRow <= header.sourceRow) continue;
-    const cells = row.cells.map((cell) => normalize(cell, grid, result, settings));
+    const cells = row.cells.map((cell, i) => {
+      const value = normalize(cell, grid, result, settings);
+      const column = result.decisions.ColumnNames[i] ?? "";
+      if (settings.choices.locks?.[column] !== "text") return value;
+      if (value?.t === "n" && value.z === "dd/mm/yyyy" && value.v === 60 && !grid.date1904) {
+        return { t: "d", v: "1900-02-29", z: "m/d/yy" } as const;
+      }
+      if (value?.t === "d") {
+        const serial = cell?.t === "n" ? cell.v : undefined;
+        return { ...value, z: dateMask(value.v, cell?.z, settings.dataLocale, serial) };
+      }
+      return value;
+    });
     const first = cells.find((c) => c?.t === "s");
     if (row.hidden) result.flags.push({ column: null, flag: "hiddenRow", sourceRow });
     if (first?.t === "s" && words(first.v).filter(Boolean)[0] === "total") {
@@ -44,16 +54,23 @@ export function prepare(grid: Grid, result: Result, settings: Settings) {
   return rows;
 }
 
-function key(cells: Cell[]) {
-  return JSON.stringify(cells.map((c) => c && [c.t, c.v]));
+function key(cells: Cell[], formatted: Set<number>) {
+  return JSON.stringify(
+    cells.map((c, i) => {
+      if (!c) return null;
+      const mask = comparisonMask(c, formatted.has(i));
+      if (c.t === "d" && c.fraction !== undefined) return [c.t, c.v, mask, c.fraction];
+      return mask ? [c.t, c.v, mask] : [c.t, c.v];
+    }),
+  );
 }
 
-function distinct(rows: Row[], grid: Grid, result: Result) {
+function distinct(rows: Row[], grid: Grid, result: Result, formatted: Set<number>) {
   const seen = new Map<string, number>();
   const first = grid.rows[0]?.sourceRow ?? 1;
-  const raw = (n: number) => key(grid.rows[n - first]?.cells ?? []);
+  const raw = (n: number) => key(grid.rows[n - first]?.cells ?? [], formatted);
   return rows.filter(({ sourceRow, cells }) => {
-    const id = key(cells);
+    const id = key(cells, formatted);
     const duplicateOf = seen.get(id);
     if (duplicateOf === undefined) {
       seen.set(id, sourceRow);
@@ -68,7 +85,13 @@ function distinct(rows: Row[], grid: Grid, result: Result) {
   });
 }
 
-export function prune(rows: Row[], grid: Grid, result: Result, settings: Settings) {
+export function prune(
+  rows: Row[],
+  grid: Grid,
+  result: Result,
+  settings: Settings,
+  formatted: Set<number>,
+) {
   const { decisions, counters } = result;
   const nonEmpty = rows.filter(({ cells, sourceRow }) => {
     if (!decisions.RemoveEmptyRows || cells.some(Boolean)) return true;
@@ -86,7 +109,7 @@ export function prune(rows: Row[], grid: Grid, result: Result, settings: Setting
     }
   });
   counters.emptyColumnsRemoved = decisions.EmptyColumns.length;
-  const data = distinct(nonEmpty, grid, result);
+  const data = distinct(nonEmpty, grid, result, formatted);
   result.profileRows = data.length;
   return { data, retained };
 }

@@ -32,8 +32,10 @@ dans Excel avec Ctrl+T.
 Les seuils sont de 32 Mio, 2 millions de cellules, 160 Mio décompressés et un ratio de 200
 par entrée ZIP. Mesure du 14 décembre 2026 dans Chromium : 2 millions de cellules (22,8 Mo)
 s'affichent en 12 s et s'exportent en 3 s. Le XLSX refuse les cellules de plus de 32 767 caractères. Le journal est
-limité à 1 048 576 lignes. Power Query lit la série 60 comme le 1er mars 1900, associe les heures seules
-au 31 décembre 1899 et ne restitue pas les différentes largeurs de codes d'une même colonne.
+limité à 1 048 576 lignes. Avec le verrou Texte, le nettoyeur conserve le 29/02/1900 fictif.
+Power Query lit la série 60 comme le 1er mars 1900 et peut associer les heures seules au
+31 décembre 1899. Le script garde les dates-heures complètes sans verrou Texte. Il restitue
+les heures seules avec fractions de seconde en texte si le format est uniforme.
 Une colonne déjà bloquée par des valeurs invalides n'affiche pas ses autres motifs (précision,
 date avant 1900) : elle reste en texte dans tous les cas. Une ligne vide en fin de tableau disparaît
 quand on rouvre un XLSX exporté, car le classeur ne garde aucune cellule pour elle. La protection
@@ -54,7 +56,25 @@ d'en-tête, seuls les exports XLSX et CSV sont proposés, car le script ne pourr
 permutation de colonnes. Deux colonnes dont l'en-tête est identique ou vide dans le fichier
 source peuvent échanger leur place sans que le script s'arrête : donnez-leur des en-têtes distincts.
 
-Le nettoyeur laisse une colonne en texte si la conversion d'un montant change sa valeur décimale.
+Sans conversion numérique, « 01000 » en texte peut côtoyer 1,5 en nombre. Si vous activez
+la conversion avec la protection des codes, cette colonne reste en texte. Le verrou Nombre
+ou la conversion sans protection supprime les zéros initiaux en cas de réussite.
+L'aperçu affiche l'avertissement en même temps que le résultat. Le verrou Nombre reste
+valable lors des actualisations suivantes.
+
+Le script contrôle les champs CSV en trop à partir de l'en-tête, même après un champ vide
+ou dans un enregistrement multiligne. Il signale la ligne du fichier.
+
+Power Query recharge le classeur modifié sans lire les formats de cellule. Le script reprend
+une largeur de code uniforme et le format unique d'une colonne verrouillée en Texte. Si les
+largeurs diffèrent, les zéros de remplissage peuvent disparaître. Si les formats diffèrent,
+le script utilise un format texte fixe qui peut révéler des parties masquées d'une date.
+Le nettoyeur signale ces écarts avant l'export. Si une colonne mélangeait heures, durées
+ou nombres à la génération, le script arrête le dédoublonnage lorsqu'il supprimerait une
+ligne contenant un nombre.
+
+Le nettoyeur bloque les pertes de précision détectées. Il signale les entiers convertis au-delà
+de 2^53 même si leur conversion est exacte.
 Le script M réutilise les choix du fichier initial. Si une nouvelle valeur très précise apparaît le
 mois suivant dans une colonne déjà convertie, `Number.From` peut l'arrondir sans avertissement.
 Repassez le fichier dans le nettoyeur avant l'actualisation pour contrôler ces montants.
@@ -126,9 +146,11 @@ the selected sheet's values are exported. Create a table with Ctrl+T in Excel fo
 Budgets are 32 MiB, 2 million cells, 160 MiB expanded and a maximum compression ratio of 200
 per ZIP entry. Measured on December 14, 2026 in Chromium: 2 million cells (22.8 MB) preview in
 12 s and export in 3 s. XLSX rejects cells over 32,767 characters. The log stops at 1,048,576 rows.
-Power Query reads serial 60 as March 1, 1900, assigns times to December 31, 1899 and cannot reproduce
-mixed code widths in a single column. A column already blocked by invalid values does not list its
-other reasons (precision, date before 1900); it stays text either way. A trailing empty row disappears
+The cleaner's Text lock preserves the fictitious February 29, 1900. Power Query reads serial
+60 as March 1, 1900 and may assign times to December 31, 1899. The script keeps full date-times
+unless locked to Text. It returns standalone fractional times as text when the format is uniform.
+A column already blocked by invalid values
+does not list its other reasons (precision, date before 1900) and stays text. A trailing empty row disappears
 when an exported XLSX is opened again, because the workbook keeps no cell for it. CSV protection checks
 each cell: a formula start split across two neighbouring cells (`Tarif;+1` then `2+3`) is not detected
 when the file is opened with a separator other than the one chosen. When two delimiters split every line
@@ -144,7 +166,23 @@ headers when the exact name matters. Without a header row, only XLSX and CSV exp
 because the script could not detect reordered columns. Two columns whose source headers are identical
 or empty can swap places without stopping the script: give them distinct headers.
 
-The cleaner keeps a column as text if converting an amount would change its decimal value.
+Without numeric conversion, "01000" can stay text alongside the number 1.5. If you enable
+conversion with code protection on, this column stays text. The Number lock or conversion
+without protection drops leading zeros if conversion succeeds. The preview shows the warning
+alongside the result. The Number lock also applies to future refreshes.
+
+The script checks for extra CSV fields from the header onward, even after an empty field or
+in a multiline record. It reports the original file line.
+
+Power Query reloads edited workbooks without reading cell formats. The script reuses a uniform
+code width and a single format for a column locked to Text. Mixed widths can lose padding.
+Mixed formats use a fixed text format that may reveal hidden date parts. The cleaner warns
+about these differences before export. If a column mixed times, durations or numbers when
+the script was generated, the script stops deduplication when it would remove a row
+containing a number.
+
+The cleaner blocks detected precision loss. It flags converted integers above 2^53 even when
+the conversion is exact.
 The M script reuses the initial file's decisions. If a new high-precision amount appears next month
 in a column already selected for conversion, `Number.From` may round it without warning.
 Run the new file through the cleaner before refreshing to check those amounts.

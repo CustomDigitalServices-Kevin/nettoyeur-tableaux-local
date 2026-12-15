@@ -1,5 +1,5 @@
 import type { Cell } from "../model";
-import { isTimeFormat } from "./time";
+import { clockMask, formatTokens, isTimeFormat } from "./time";
 
 const day = 86_400_000;
 const epoch = Date.UTC(1899, 11, 31);
@@ -34,23 +34,6 @@ export function boundedFormat(z: string) {
   return z.slice(0, 255);
 }
 
-function formatTokens(z: string) {
-  let tokens = "";
-  for (let i = 0; i < z.length; i++) {
-    const char = z.charAt(i);
-    if (char === ";") break;
-    if (char === "\\" || char === "_") {
-      i++;
-    } else if (char === '"' || char === "[") {
-      const end = z.indexOf(char === "[" ? "]" : '"', i + 1);
-      if (end < 0) break;
-      if (char === "[" && /^[hms]+$/i.test(z.slice(i + 1, end))) tokens += z.slice(i, end + 1);
-      i = end;
-    } else tokens += char;
-  }
-  return tokens;
-}
-
 export function nativeCell(cell: Cell, date1904: boolean): Cell {
   if (!cell) return null;
   if (cell.t !== "n") return { t: cell.t, v: cell.v } as Cell;
@@ -58,13 +41,20 @@ export function nativeCell(cell: Cell, date1904: boolean): Cell {
   const z = cell.z && boundedFormat(cell.z);
   const numeric = { t: "n", v } as const;
   if (!z) return numeric;
-  const tokens = formatTokens(z);
+  const tokens = formatTokens(z, v);
+  if (/^-?0{2,}$/u.test(tokens)) return { ...numeric, z: tokens.replace(/^-/, "") };
   const time = isTimeFormat(tokens);
   if (!/[yd]/i.test(tokens) && (time || !/m/i.test(tokens))) {
     // Built-in format 20 is read as h:mm even for Excel's two-digit clock.
     return time ? { ...numeric, z: z === "h:mm" ? "hh:mm" : z } : numeric;
   }
-  const date = serialToDate(v, date1904);
+  const fractional = time && /s[.,]0/iu.test(tokens);
+  const date = serialToDate(fractional ? Math.floor(v) : v, date1904);
   if (!date) return { ...numeric, z: "dd/mm/yyyy" };
+  if (fractional) {
+    const mask = clockMask(tokens.slice(tokens.search(/[hs]/iu)).toLowerCase());
+    // The ISO clock has only milliseconds. Round the original fraction at display precision.
+    return { t: "d", v: date + clock(v), z: mask, fraction: v % 1 };
+  }
   return { t: "d", v: time || !Number.isInteger(v) ? date + clock(v) : date };
 }

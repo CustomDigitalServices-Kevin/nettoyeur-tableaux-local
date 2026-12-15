@@ -34,6 +34,7 @@ const counters: Record<keyof Counters, Label> = {
 };
 const flags: Record<FlagName, Label> = {
   codeColumn: { fr: "Code protégé", en: "Protected code" },
+  leadingZeros: { fr: "Zéros initiaux détectés", en: "Leading zeros detected" },
   possibleCode: { fr: "Code possible", en: "Possible code" },
   mixedColumn: { fr: "Types mélangés", en: "Mixed types" },
   conversionBlocked: { fr: "Conversion bloquée", en: "Conversion blocked" },

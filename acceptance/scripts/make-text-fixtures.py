@@ -43,4 +43,11 @@ crm_lines[4] += b";champ en trop"
 VARIANTS_OUT.mkdir(parents=True, exist_ok=True)
 (VARIANTS_OUT / "crm-champ-en-trop.csv").write_bytes(b"\r\n".join(crm_lines))
 (VARIANTS_OUT / "csv-virgule-en-champ-en-trop.csv").write_bytes(FILES["csv-virgule-en.csv"] + b"13001,Lee,5.00,06/07/2025,x,y\n")
-print(f"written {len(FILES) + 1} fixtures to {OUT} and 2 variants to {VARIANTS_OUT}")
+for name, record in {
+    "f": b"13001,Lee,5.00,06/07/2025,x,,Information importante\n",
+    "far": b"13001,Lee,5.00,06/07/2025,x" + b"," * 40 + b"loin\n",
+    "multi": b'13001,"Lee\nsecond line","a\nb",06/07/2025,x,,,,"z\ny"\n',
+    "quote": b'13001,ab"c,5.00,06/07/2025,"multi\nline",,x\n',
+}.items():
+    (VARIANTS_OUT / f"csv-virgule-en-n03-{name}.csv").write_bytes(FILES["csv-virgule-en.csv"] + record)
+print(f"written {len(FILES) + 1} fixtures to {OUT} and 6 variants to {VARIANTS_OUT}")

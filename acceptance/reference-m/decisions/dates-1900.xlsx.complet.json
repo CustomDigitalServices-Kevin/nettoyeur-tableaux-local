@@ -80,6 +80,7 @@
         "Column": "Date ISO",
         "Type": "text"
       }
-    ]
+    ],
+    "AmbiguousDuplicates": true
   }
 }

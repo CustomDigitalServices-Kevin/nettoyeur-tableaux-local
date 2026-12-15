@@ -264,6 +264,11 @@
   },
   "flags": [
     {
+      "column": "Heure",
+      "flag": "mNotEquivalent",
+      "reason": "ambiguousDuplicates"
+    },
+    {
       "column": "Date mixte",
       "flag": "conversionBlocked",
       "reason": "mixedDateOrders",

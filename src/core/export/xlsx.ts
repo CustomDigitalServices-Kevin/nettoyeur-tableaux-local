@@ -20,9 +20,13 @@ interface State {
 function value(cell: Cell, column: string): Field {
   if (!cell) return null;
   if (cell.t === "d") {
-    const v = dateToSerial(cell.v);
+    const v =
+      cell.fraction === undefined
+        ? dateToSerial(cell.v)
+        : dateToSerial(cell.v.slice(0, 10)) + cell.fraction;
     if (!Number.isFinite(v)) throw new CleanerError("export", ["xlsx", column]);
-    return { t: "n", v, z: cell.v.includes("T") ? dateTime : date };
+    const z = cell.z ? "yyyy-mm-dd " + cell.z : cell.v.includes("T") ? dateTime : date;
+    return { t: "n", v, z };
   }
   if (cell.t === "n" && !Number.isFinite(cell.v)) {
     throw new CleanerError("export", ["xlsx", column]);

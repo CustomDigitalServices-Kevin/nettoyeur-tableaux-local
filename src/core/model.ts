@@ -5,7 +5,7 @@ export type Separator = ";" | "," | "\t" | "|";
 export type Order = "DMY" | "MDY" | "YMD";
 
 export type Cell =
-  | { t: "s" | "d"; v: string; z?: string }
+  | { t: "s" | "d"; v: string; z?: string; fraction?: number }
   | { t: "n"; v: number; z?: string }
   | { t: "b"; v: boolean; z?: string }
   | { t: "e"; v: string; z?: string }
@@ -123,6 +123,7 @@ export interface Profile {
 
 export type FlagName =
   | "codeColumn"
+  | "leadingZeros"
   | "possibleCode"
   | "mixedColumn"
   | "conversionBlocked"
@@ -137,7 +138,13 @@ export type FlagName =
   | "hiddenRow"
   | "probableTotalRow"
   | "outsideDimension";
-export type Difference = "codeWidths" | "timeOfDay" | "fictitiousDate";
+export type Difference =
+  | "codeWidths"
+  | "timeOfDay"
+  | "fictitiousDate"
+  | "fractionalTimeText"
+  | "mixedFormats"
+  | "ambiguousDuplicates";
 export interface Failure {
   sourceRow: number;
   value: string;
@@ -206,9 +213,11 @@ export interface Decisions {
   EmptyColumns: string[];
   RemoveDuplicates: boolean;
   Culture: Culture;
-  Numbers: { Column: string; Culture: Culture }[];
+  Numbers: { Column: string; Culture: Culture; AllowLeadingZeros?: boolean }[];
   Dates: { Column: string; Order: Order; Separator: string }[];
-  Types: { Column: string; Type: MType }[];
+  Types: { Column: string; Type: MType; AllowLeadingZeros?: boolean }[];
+  ColumnFormats?: { Column: string; Mask: string }[];
+  AmbiguousDuplicates?: boolean;
 }
 
 export interface Table {

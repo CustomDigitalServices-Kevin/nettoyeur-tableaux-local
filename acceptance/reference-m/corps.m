@@ -10,16 +10,36 @@
             in
                 if Table.IsEmpty(Sheets) then Stop(Messages[SheetNotFound](Decisions[Sheet])) else Sheets{0}[Data]
         else
-            Csv.Document(File.Contents(FilePath), [Delimiter = Decisions[Delimiter], Columns = Decisions[FieldCount] + 1, Encoding = Decisions[Encoding], QuoteStyle = QuoteStyle.Csv]),
+            let
+                Bytes = Binary.Buffer(File.Contents(FilePath)),
+                Content = Text.TrimStart(Text.FromBinary(Bytes, Decisions[Encoding]), {"#(FEFF)"}),
+                State = (quoted, start, fields, width) => [Quoted = quoted, AtStart = start, Fields = fields, Width = width],
+                Initial = State(false, true, 1, Decisions[FieldCount] + 1),
+                // Only a field-start quote opens a quoted field. A doubled quote closes and immediately reopens it.
+                Count = (state, ch) =>
+                    if ch = """" and (state[Quoted] or state[AtStart]) then
+                        State(not state[Quoted], state[Quoted], state[Fields], state[Width])
+                    else if state[Quoted] then state
+                    else if ch = Decisions[Delimiter] then
+                        let n = state[Fields] + 1 in State(false, true, n, List.Max({state[Width], n}))
+                    else if ch = "#(cr)" or ch = "#(lf)" then State(false, true, 1, state[Width])
+                    else if state[AtStart] then State(false, false, state[Fields], state[Width])
+                    else state,
+                Lines = Text.Split(Text.Replace(Content, "#(cr)", "#(lf)"), "#(lf)"),
+                FieldCounts = List.Transform(Lines, (l) => Text.Length(l) - Text.Length(Text.Replace(l, Decisions[Delimiter], "")) + 1),
+                Width = if Text.Contains(Content, """") then List.Accumulate(Text.ToList(Content), Initial, Count)[Width]
+                    else List.Max(FieldCounts & {Initial[Width]})
+            in
+                Csv.Document(Bytes, [Delimiter = Decisions[Delimiter], Columns = Width, Encoding = Decisions[Encoding], QuoteStyle = QuoteStyle.Csv]),
     WithoutSentinel =
         if Decisions[Source] = "xlsx" then Raw
         else
             let
-                Sentinel = "Column" & Text.From(Decisions[FieldCount] + 1, "en-US"),
-                Extra = List.PositionOf(List.Transform(Table.Column(Raw, Sentinel), (v) => v <> null and v <> ""), true)
+                Surplus = List.Skip(Table.ColumnNames(Raw), Decisions[FieldCount]),
+                Extra = List.PositionOf(Table.TransformRows(Table.Skip(Raw, Decisions[RowsBeforeHeader]), (row) => List.MatchesAny(Record.FieldValues(Record.SelectFields(row, Surplus)), (v) => v <> null and v <> "")), true)
             in
-                if Extra >= 0 then Stop(Messages[TooManyFields](Text.From(Extra + 1, "en-US"), Text.From(Decisions[FieldCount], "en-US")))
-                else Table.RemoveColumns(Raw, {Sentinel}),
+                if Extra >= 0 then Stop(Messages[TooManyFields](Text.From(Extra + Decisions[RowsBeforeHeader] + 1, "en-US"), Text.From(Decisions[FieldCount], "en-US")))
+                else Table.RemoveColumns(Raw, Surplus),
     ErrorsAsText =
         if Decisions[Source] = "xlsx" then
             let
@@ -64,8 +84,60 @@
         in
             if List.IsEmpty(Filled) then Table.RemoveColumns(NonEmptyRows, Decisions[EmptyColumns])
             else Stop(Messages[EmptyColumnFilled](Filled{0})),
-    Distinct = if Decisions[RemoveDuplicates] then Table.Distinct(Table.Buffer(WithoutEmptyColumns)) else WithoutEmptyColumns,
+    Distinct = if not Decisions[RemoveDuplicates] then WithoutEmptyColumns else
+        let
+            Buffered = Table.Buffer(WithoutEmptyColumns),
+            Unique = Table.Distinct(Buffered),
+            NumericRows = (t) => Table.RowCount(Table.SelectRows(t, each List.MatchesAny(Record.FieldValues(_), (v) => v is number)))
+        in
+            if Decisions[AmbiguousDuplicates]? = true and NumericRows(Unique) < NumericRows(Buffered)
+            then Stop(Messages[AmbiguousDuplicates])
+            else Unique,
+    French = Decisions[Culture] = "fr-FR",
+    RoundedTime = (v, format as text) as record =>
+        let
+            Twelve = Text.EndsWith(format, " AM/PM"),
+            mask = Text.Replace(format, " AM/PM", ""),
+            Days = if v is date then 0 else if v is datetime or v is time then Number.From(Time.From(v)) else Number.From(v),
+            Places = if Text.Contains(mask, ".") then Text.Length(Text.AfterDelimiter(mask, ".")) else 0,
+            Scale = Number.Power(10, Places),
+            Seconds = Text.Contains(mask, "s"),
+            Ticks = Number.Round(Number.Abs(Days) * (if Seconds then 86400 * Scale else 86400000), 0, RoundingMode.AwayFromZero),
+            Total = if Seconds then Number.IntegerDivide(Ticks, Scale) else Number.IntegerDivide(Ticks, 60000) * 60,
+            Part = (unit, divisor, cycle) => if not Text.Contains(mask, unit) then null else
+                let n = Number.IntegerDivide(Total, divisor) in Number.ToText(if Text.Contains(mask, "[" & unit & "]") then n else Number.Mod(n, cycle), "00", "en-US"),
+            Hour = Number.Mod(Number.IntegerDivide(Total, 3600), 24),
+            Hours = if Twelve then Number.ToText(Number.Mod(Hour + 11, 12) + 1, if Text.Contains(mask, "hh") then "00" else "0", "en-US") else Part("h", 3600, 24),
+            Suffix = if not Twelve then "" else if Hour < 12 then " AM" else " PM",
+            Fraction = if Places = 0 then "" else (if French then "," else ".") & Number.ToText(Number.Mod(Ticks, Scale), Text.Repeat("0", Places), "en-US"),
+            Clock = (if Days < 0 then "-" else "") & Text.Combine({Hours, Part("m", 60, 60), Part("s", 1, 60)}, ":") & Fraction & Suffix
+        in
+            [Clock = Clock, Carry = Number.IntegerDivide(Total, 86400)],
+    Formats = Record.FieldOrDefault(Decisions, "ColumnFormats", {}),
+    Rendered = Table.TransformColumns(Distinct, List.Transform(Formats, (k) =>
+        let
+            mask = k[Mask],
+            Render = (v) =>
+                if v = null or v is text then v
+                else if Text.StartsWith(mask, "0") then Number.ToText(v, mask, "en-US")
+                else if Text.Contains(mask, "MM") then
+                    let
+                        Parts = Text.Split(mask, " "),
+                        TimeValue = if v is number then Number.Mod(v, 1) else v,
+                        TimeParts = if List.Count(Parts) = 1 then [Clock = "", Carry = 0] else RoundedTime(TimeValue, Text.AfterDelimiter(mask, " ")),
+                        Day = Date.ToText(Date.AddDays(Date.From(v), TimeParts[Carry]), [Format = Parts{0}, Culture = Decisions[Culture]])
+                    in
+                        if List.Count(Parts) = 1 then Day else Day & " " & TimeParts[Clock]
+                else RoundedTime(v, mask)[Clock]
+        in
+            {k[Column], Render})),
     Digits = (x as text) as logical => x <> "" and Text.Remove(x, {"0".."9"}) = "",
+    LeadingZeros = (v) => v is text and ValidNumber(v, Decisions[Culture]) and
+        (let
+            d = Text.Remove(v, Thousands(Decisions[Culture])),
+            unsigned = if Text.StartsWith(d, "-") then Text.Middle(d, 1) else d
+        in
+            Text.StartsWith(unsigned, "0") and Text.Length(unsigned) > 1 and Digits(Text.Middle(unsigned, 1, 1))),
     Groups = (whole as text, thousands as list) as logical =>
         let g = Text.SplitAny(whole, Text.Combine(thousands)) in
             if List.Count(g) = 1 then Digits(g{0})
@@ -78,12 +150,13 @@
         in
             List.Count(parts) <= 2 and Groups(parts{0}, Thousands(culture)) and (List.Count(parts) = 1 or Digits(parts{1})),
     FirstInvalid = (values as list, valid as function) as number => List.PositionOf(List.Transform(values, (v) => v = null or valid(v)), false),
-    Numbers = List.Accumulate(Decisions[Numbers], Distinct, (t, k) =>
+    Numbers = List.Accumulate(Decisions[Numbers], Rendered, (t, k) =>
         let
             Values = Table.Column(t, k[Column]),
             i = FirstInvalid(Values, (v) => v is number or (v is text and ValidNumber(v, k[Culture])))
         in
             if i >= 0 then Stop(Messages[NotANumber](k[Column], Text.From(i + 1, "en-US"), ShowValue(Values{i})))
+            else if k[AllowLeadingZeros]? <> true and List.MatchesAny(Values, LeadingZeros) then Stop(Messages[LeadingZeros](k[Column]))
             else Table.TransformColumns(t, {{k[Column], (v) => if v is text then Number.From(Text.Remove(v, Thousands(k[Culture])), k[Culture]) else v}})),
     DateFormat = (order as text, sep as text) as text =>
         if order = "DMY" then "d" & sep & "M" & sep & "yyyy" else if order = "MDY" then "M" & sep & "d" & sep & "yyyy" else "yyyy" & sep & "M" & sep & "d",
@@ -106,6 +179,20 @@
     TypeOf = (name as text) as type =>
         if name = "text" then type text else if name = "number" then type number else if name = "date" then type date
         else if name = "datetime" then type datetime else if name = "logical" then type logical else Stop(Messages[UnknownType](name)),
-    Result = Table.TransformColumnTypes(Dates, List.Transform(Decisions[Types], (k) => {k[Column], TypeOf(k[Type])}), Decisions[Culture])
+    AsText = (v) =>
+        if v is logical then (if French then (if v then "VRAI" else "FAUX") else (if v then "TRUE" else "FALSE"))
+        else if v is date or v is datetime then
+            let
+                Day = Date.ToText(Date.From(v), [Format = if French then "dd/MM/yyyy" else "MM/dd/yyyy", Culture = Decisions[Culture]]),
+                Clock = if v is date then "" else Time.ToText(Time.From(v), [Format = "HH:mm:ss.fff", Culture = "en-US"]),
+                Short = if Text.EndsWith(Clock, ":00.000") then Text.Start(Clock, 5) else if Text.EndsWith(Clock, ".000") then Text.Start(Clock, 8) else Clock
+            in
+                Day & (if Short = "" then "" else " " & (if French then Text.Replace(Short, ".", ",") else Short))
+        else v,
+    TextColumns = List.Transform(List.Select(Decisions[Types], (k) => k[Type] = "text"), (k) => k[Column]),
+    TextValues = if Decisions[Source] = "xlsx" then Table.TransformColumns(Dates, List.Transform(TextColumns, (c) => {c, AsText})) else Dates,
+    NativeNumbers = List.Transform(List.Select(Decisions[Types], (k) => k[Type] = "number" and k[AllowLeadingZeros]? <> true), (k) => k[Column]),
+    CheckedNumbers = if Decisions[Source] = "xlsx" then Table.TransformColumns(TextValues, List.Transform(NativeNumbers, (c) => {c, (v) => if LeadingZeros(v) then Stop(Messages[LeadingZeros](c)) else v})) else TextValues,
+    Result = Table.TransformColumnTypes(CheckedNumbers, List.Transform(Decisions[Types], (k) => {k[Column], TypeOf(k[Type])}), Decisions[Culture])
 in
     Result

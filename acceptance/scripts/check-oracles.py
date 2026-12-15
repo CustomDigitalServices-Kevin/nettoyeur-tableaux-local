@@ -79,7 +79,7 @@ REQUIRED = {
     "mustMatchPowerQuery",
 }
 OPTIONAL = {"sheet", "encoding", "separator", "powerQueryOverrides"}
-OVERRIDE_REASONS = {"codeWidths", "fictitiousDate", "timeOfDay"}
+OVERRIDE_REASONS = {"codeWidths", "fictitiousDate", "timeOfDay", "fractionalTimeText"}
 DECISION_KEYS = [
     "Source",
     "Sheet",
@@ -229,8 +229,13 @@ def case_problems(name, case, exp):
     if not (ROOT / "fixtures" / case.get("fixture", "?")).is_file():
         problems.append(f"{name}: fixture {case.get('fixture')!r} not found")
     d = case.get("decisions", {})
-    if list(d) != DECISION_KEYS:
-        return problems + [f"{name}: decision keys must be, in order, {DECISION_KEYS}"]
+    keys = DECISION_KEYS.copy()
+    if "ColumnFormats" in d:
+        keys.append("ColumnFormats")
+    if d["RemoveDuplicates"] and d.get("AmbiguousDuplicates") is True:
+        keys.append("AmbiguousDuplicates")
+    if list(d) != keys:
+        return problems + [f"{name}: decision keys must be, in order, {keys}"]
     names = d["ColumnNames"]
     if len(set(names)) != len(names) or len(names) != len(d["OriginalHeader"]):
         problems.append(

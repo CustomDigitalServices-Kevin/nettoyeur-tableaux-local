@@ -26,12 +26,17 @@ If you exceed a displayed limit, split the source into smaller files and keep th
 
 ## 3. Select rules
 
-Keep code protection on to preserve the zeros in `01000`. A header keyword alone triggers a suggestion.
-Use the text lock to treat a column of integers as identifiers. The tool cannot recover digits already
-rounded by Excel beyond 15 significant digits.
+Without numeric conversion, "01000" can stay text alongside the number 1.5. If you enable
+conversion with code protection on, this column stays text. The Number lock or conversion
+without protection drops leading zeros if conversion succeeds. The preview shows the warning
+alongside the result. The Number lock also applies to future refreshes.
+A header keyword alone triggers a suggestion.
+The Text lock also converts dates, times, durations and booleans using the data locale.
+The tool cannot recover digits already rounded by Excel beyond 15 significant digits.
 
 Optionally collapse internal spaces, replace line breaks and standardize headers. Duplicate detection
 runs after text and code cleanup and before conversions. Removing duplicates keeps the first occurrence.
+A duration of 36 hours, a time of day displayed as `12:00` and the number `1.5` remain distinct.
 
 For the English example, enable number and date conversion. Choose month first to interpret
 `03/04/2025` as March 4. One invalid value blocks conversion of its entire column. Two-digit years
@@ -73,9 +78,20 @@ delimiter. The app lists protected cells before download and in the XLSX log.
 
 Create a blank query, paste the script into the advanced editor and replace
 `FilePath` with the original file path. The script checks structure and conversions on each refresh.
-If it stops, review the reported cause and regenerate it when the structure changes. Power Query reads
-serial 60 as March 1, 1900, assigns times to December 31, 1899 and cannot reproduce mixed code widths.
-Compare those values with the XLSX before importing.
+If it stops, review the reported cause and regenerate it when the structure changes.
+The cleaner's Text lock preserves the fictitious February 29, 1900. Power Query reads serial
+60 as March 1, 1900 and may assign times to December 31, 1899. The script keeps full date-times
+unless locked to Text. It returns standalone fractional times as text when the format is uniform.
+
+The script checks for extra CSV fields from the header onward, even after an empty field or
+in a multiline record. It reports the original file line.
+
+Power Query reloads edited workbooks without reading cell formats. The script reuses a uniform
+code width and a single format for a column locked to Text. Mixed widths can lose padding.
+Mixed formats use a fixed text format that may reveal hidden date parts. The cleaner warns
+about these differences before export. If a column mixed times, durations or numbers when
+the script was generated, the script stops deduplication when it would remove a row
+containing a number.
 
 ### Check each new export before refreshing Power Query
 
@@ -84,7 +100,8 @@ value below 0.0001 or at least 10^21, Power Query may spell the column name diff
 headers when the exact name matters. Without a header row, only XLSX and CSV exports are available
 because the script could not detect reordered columns.
 
-The cleaner keeps a column as text if converting an amount would change its decimal value.
+The cleaner blocks detected precision loss and flags converted integers above 2^53 even when
+the conversion is exact.
 The M script reuses the initial file's decisions. If a new high-precision amount appears next month
 in a column already selected for conversion, `Number.From` may round it without warning.
 Run the new file through the cleaner before refreshing to check those amounts.

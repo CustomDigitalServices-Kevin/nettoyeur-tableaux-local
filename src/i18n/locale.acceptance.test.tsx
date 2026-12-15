@@ -40,6 +40,12 @@ it("A-I18N-1 provides complete bilingual labels, warnings and errors", () => {
   }
 });
 
+it("N01 describes the simultaneous preview and warning in both README sections", () => {
+  const readme = readFileSync("README.md", "utf8");
+  expect(readme).toContain("en même temps que le résultat");
+  expect(readme).toContain("alongside the result");
+});
+
 it("resolves query language before saved language and browser language", () => {
   localStorage.setItem(LOCALE_STORAGE_KEY, "fr");
   history.replaceState(null, "", "/?lang=en");

@@ -1,5 +1,6 @@
 import { expect, it } from "vitest";
 import { loadGrid } from "../../test/oracles";
+import { generateM } from "../export/m";
 import { defaultRules, type Order, type Settings } from "../model";
 import { clean } from ".";
 
@@ -43,6 +44,25 @@ it("A-DAT-2 converts ambiguous dates only with an order", () => {
     "2025-07-08",
     "2025-02-03",
   ]);
+});
+
+it("N05 preserves the fictitious Excel day under a text lock and reports the M difference", () => {
+  const column = "Date série";
+  const choices = { locks: { [column]: "text" } } as const;
+  const result = clean(loadGrid("dates-1900.xlsx"), { ...options, choices });
+  expect(result.output.rows[2]?.cells[3]).toStrictEqual({ t: "s", v: "29/02/1900" });
+  expect(result.output.rows[3]?.cells[3]?.v).toBe("01/03/1900");
+  expect(result.flags).toContainEqual({ flag: "fictitiousDate", column, sourceRow: 4 });
+  expect(result.flags).toContainEqual({ column, flag: "mNotEquivalent", reason: "fictitiousDate" });
+  expect(generateM("dates-1900.xlsx", result.decisions, "fr")).toContain('Mask = "dd/MM/yyyy"');
+  const us = clean(loadGrid("dates-1900.xlsx"), { ...options, choices, dataLocale: "en-US" });
+  expect(us.output.rows[2]?.cells[3]?.v).toBe("02/29/1900");
+  expect(result.powerQueryOverrides).toContainEqual({
+    column,
+    sourceRow: 4,
+    reason: "fictitiousDate",
+    m: { t: "s", v: "01/03/1900" },
+  });
 });
 
 it("A-DAT-3 A-DAT-5 A-DAT-6 A-DAT-10 converts serials and preserves clock times", () => {

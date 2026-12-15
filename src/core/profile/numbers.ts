@@ -6,6 +6,18 @@ const valid = {
   "en-US": /^-?(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d+)?$/u,
 };
 
+export function hasFraction(text: string, locale: Culture) {
+  const point = text.indexOf(locale === "fr-FR" ? "," : ".");
+  return point >= 0 && valid[locale].test(text) && /[1-9]/u.test(text.slice(point + 1));
+}
+
+export function hasLeadingZeros(text: string, locale: Culture) {
+  if (!/^-?0/u.test(text) || !valid[locale].test(text)) return false;
+  const digits =
+    locale === "fr-FR" ? text.replace(/[ \u00a0\u202f]/gu, "") : text.replace(/,/gu, "");
+  return /^-?0\d/u.test(digits);
+}
+
 // Compare the signed significant digits and their decimal scale, even when
 // JavaScript writes the shortest round-trip representation in exponent form.
 function decimalKey(text: string) {
@@ -28,6 +40,10 @@ export function parseNumber(text: string, locale: Culture): number | "precision"
       : text.replace(/,/gu, "");
   const value = Number(normalized);
   if (!Number.isFinite(value)) return "precision";
+  if (Math.abs(value) > Number.MAX_SAFE_INTEGER) {
+    const [whole = "", fraction = ""] = normalized.split(".");
+    if (/[1-9]/u.test(fraction) || BigInt(whole) !== BigInt(value)) return "precision";
+  }
   const shortest = String(value);
   if (shortest === normalized || decimalKey(shortest) === decimalKey(normalized)) return value;
   return "precision";
