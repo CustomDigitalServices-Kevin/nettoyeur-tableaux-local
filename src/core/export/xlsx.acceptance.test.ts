@@ -6,6 +6,7 @@ import { limits } from "../limits";
 import { clean } from "../rules";
 import { dateToSerial } from "../dates/serial";
 import { exportCsv } from "./csv";
+import { generateM } from "./m";
 import { exportXlsx, truncatedLog } from "./xlsx";
 import { journal } from "./log";
 
@@ -30,6 +31,138 @@ function sheet(book: XLSX.WorkBook, name: string) {
   if (!data) throw Error(name);
   return data;
 }
+
+it("N05 keeps the day hidden in month and year text exports", () => {
+  const grid = loadGrid("dates-1900.xlsx");
+  grid.width = 1;
+  const v = dateToSerial("1995-12-09");
+  grid.rows = [
+    { sourceRow: 1, cells: [{ t: "s", v: "Birth" }] },
+    { sourceRow: 2, cells: [{ t: "n", v, z: "mm/yyyy" }] },
+    { sourceRow: 3, cells: [{ t: "n", v, z: "yyyy-mm" }] },
+  ];
+  const result = clean(grid, {
+    headerRow: 1,
+    dataLocale: "fr-FR",
+    rules: defaultRules,
+    choices: { locks: { Birth: "text" } },
+  });
+  expect(new TextDecoder().decode(exportCsv(result, ";", true))).toBe(
+    "Birth\r\n12/1995\r\n1995-12\r\n",
+  );
+  const data = sheet(workbook(result, "en", false), "Data");
+  expect(data[1]?.[0]).toMatchObject({ t: "s", v: "12/1995" });
+  expect(data[2]?.[0]).toMatchObject({ t: "s", v: "1995-12" });
+  expect(result.flags).toContainEqual({
+    column: "Birth",
+    flag: "mNotEquivalent",
+    reason: "mixedFormats",
+  });
+  const uniform = clean(
+    { ...grid, rows: grid.rows.slice(0, 2) },
+    {
+      headerRow: 1,
+      dataLocale: "fr-FR",
+      rules: defaultRules,
+      choices: { locks: { Birth: "text" } },
+    },
+  );
+  expect(uniform.decisions.ColumnFormats).toEqual([{ Column: "Birth", Mask: "MM/yyyy" }]);
+});
+
+it("N05 keeps birthday years hidden in text exports and Power Query masks", () => {
+  const grid = loadGrid("dates-1900.xlsx");
+  grid.width = 1;
+  const v = dateToSerial("1995-12-09");
+  grid.rows = [
+    { sourceRow: 1, cells: [{ t: "s", v: "Birthday" }] },
+    { sourceRow: 2, cells: [{ t: "n", v, z: "dd/mm" }] },
+    { sourceRow: 3, cells: [{ t: "n", v, z: "jj/mm" }] },
+    { sourceRow: 4, cells: [{ t: "n", v, z: "mm/dd" }] },
+  ];
+  const result = clean(grid, {
+    headerRow: 1,
+    dataLocale: "fr-FR",
+    rules: defaultRules,
+    choices: { locks: { Birthday: "text" } },
+  });
+  expect(new TextDecoder().decode(exportCsv(result, ";", true))).toBe(
+    "Birthday\r\n09/12\r\n09/12\r\n12/09\r\n",
+  );
+  const data = sheet(workbook(result, "en", false), "Data");
+  expect(data[1]?.[0]).toMatchObject({ t: "s", v: "09/12" });
+  expect(data[3]?.[0]).toMatchObject({ t: "s", v: "12/09" });
+  const script = generateM("source.xlsx", result.decisions, "fr");
+  expect(result.flags).toContainEqual({
+    column: "Birthday",
+    flag: "mNotEquivalent",
+    reason: "mixedFormats",
+  });
+  const uniform = clean(
+    { ...grid, rows: grid.rows.slice(0, 3) },
+    {
+      headerRow: 1,
+      dataLocale: "fr-FR",
+      rules: defaultRules,
+      choices: { locks: { Birthday: "text" } },
+    },
+  );
+  expect(uniform.decisions.ColumnFormats).toEqual([{ Column: "Birthday", Mask: "dd/MM" }]);
+  expect(script).toContain('else if Text.Contains(mask, "MM") then');
+});
+
+it("N05 drops hidden seconds without rounding a text lock into tomorrow", () => {
+  const grid = loadGrid("dates-1900.xlsx");
+  grid.width = 1;
+  grid.rows = [
+    { sourceRow: 1, cells: [{ t: "s", v: "A" }] },
+    { sourceRow: 2, cells: [{ t: "n", v: 46000 + 86385 / 86400, z: "yyyy-mm-dd hh:mm" }] },
+    { sourceRow: 3, cells: [{ t: "n", v: 86385 / 86400, z: "hh:mm" }] },
+  ];
+  const result = clean(grid, {
+    headerRow: 1,
+    dataLocale: "fr-FR",
+    rules: defaultRules,
+    choices: { locks: { A: "text" } },
+  });
+  expect(new TextDecoder().decode(exportCsv(result, ";", true))).toBe(
+    "A\r\n2025-12-09 23:59\r\n23:59\r\n",
+  );
+  const data = sheet(workbook(result, "en", false), "Data");
+  expect(data[1]?.[0]).toMatchObject({ t: "s", v: "2025-12-09 23:59" });
+  expect(data[2]?.[0]).toMatchObject({ t: "s", v: "23:59" });
+  expect(generateM("source.xlsx", result.decisions, "fr")).toContain(
+    "Number.IntegerDivide(Ticks, 60000)",
+  );
+});
+
+it("N01 removes Excel padding only after a successful Number lock", () => {
+  for (const value of ["1,5", "abc"]) {
+    const result = clean(
+      {
+        sheet: "Source",
+        width: 1,
+        rows: [
+          { sourceRow: 1, cells: [{ t: "s", v: "A" }] },
+          { sourceRow: 2, cells: [{ t: "n", v: 42, z: "00000" }] },
+          { sourceRow: 3, cells: [{ t: "s", v: value }] },
+        ],
+        formulas: [],
+        missingFormulas: [],
+        date1904: false,
+      },
+      {
+        headerRow: 1,
+        dataLocale: "fr-FR",
+        rules: defaultRules,
+        choices: { locks: { A: "number" } },
+      },
+    );
+    const cell = sheet(workbook(result, "en", false), "Data")[1]?.[0];
+    expect(cell).toMatchObject({ t: "n", v: 42, z: value === "abc" ? "00000" : "General" });
+    expect(result.flags).toContainEqual({ column: "A", flag: "leadingZeros" });
+  }
+});
 
 // The lead verifies HasFormula, displayed text and ListObjects.Count in Excel COM.
 it("A-INJ-1 A-OUT-2 emits literal strings without formulas or table definitions", () => {
