@@ -3,7 +3,7 @@ import { afterEach, expect, it } from "vitest";
 import { cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { clean } from "../core/rules";
-import { defaultRules, type Grid, type Settings } from "../core/model";
+import { defaultRules, type Cell, type Grid, type Settings } from "../core/model";
 import type { Preview, Request } from "../workers/protocol";
 import { LocaleProvider } from "../i18n/LocaleProvider";
 import { ExportPanel } from "./ExportPanel";
@@ -15,7 +15,7 @@ afterEach(() => {
   history.replaceState(null, "", "/");
 });
 
-function preview(): Preview {
+function preview(value: Cell = { t: "n", v: 2 }): Preview {
   const source: Grid = {
     sheet: "Data",
     date1904: false,
@@ -24,7 +24,7 @@ function preview(): Preview {
     formulas: ["A3"],
     rows: [
       { sourceRow: 1, cells: [{ t: "s", v: "Amount" }] },
-      { sourceRow: 2, cells: [{ t: "n", v: 2 }] },
+      { sourceRow: 2, cells: [value] },
       { sourceRow: 3, cells: [null] },
     ],
   };
@@ -57,6 +57,25 @@ function preview(): Preview {
     })),
     irregularRows: [],
   };
+}
+
+for (const language of ["fr", "en"] as const) {
+  it("N06 warns before exporting fractional times to M in " + language, () => {
+    history.replaceState(null, "", "/?lang=" + language);
+    const requests: Request[] = [];
+    render(
+      <LocaleProvider>
+        <ExportPanel
+          preview={preview({ t: "n", v: 0.5, z: "hh:mm:ss.00" })}
+          busy={false}
+          send={(request) => requests.push(request)}
+        />
+      </LocaleProvider>,
+    );
+    const panel = screen.getByTestId("export-m").parentElement;
+    expect(panel?.textContent).toContain(messages[language].fractionalTimeText);
+    expect(requests).toEqual([]);
+  });
 }
 
 it("A-FX-5 A-FX-6 A-OUT-2 A-LOG-1 warns before enabling downloads", async () => {
