@@ -3,7 +3,8 @@ import type { Diagnostics } from "../profile/diagnostics";
 import { dateProfile, parseDate, resolveDate } from "../profile/dates";
 import { parseNumber } from "../profile/numbers";
 import { clock } from "../dates/serial";
-import { isTimeFormat } from "../dates/time";
+import { display } from "../display";
+import { isTimeFormat, timeMask } from "../dates/time";
 import { sourceCell } from "./codes";
 import { shiftedDate } from "./notes";
 
@@ -62,17 +63,25 @@ function numbers(ctx: Column): Profile {
     const lost = values.filter((_, index) => parsed[index] === "precision");
     result.flags.push({ column, flag: "conversionBlocked", reason: "precision", failing: lost });
   } else {
-    result.decisions.Numbers.push({ Column: column, Culture: locale });
+    const allow = lock === "number" || !rules.protectCodes;
+    result.decisions.Numbers.push({
+      Column: column,
+      Culture: locale,
+      ...(allow ? { AllowLeadingZeros: true } : {}),
+    });
+    const limited: number[] = [];
     let index = 0;
-    for (const { cells } of data) {
+    for (const { cells, sourceRow } of data) {
       const c = cells[i];
       if (c?.t !== "s") continue;
       const v = parsed[index++];
       if (typeof v === "number") {
+        if (Math.abs(v) > Number.MAX_SAFE_INTEGER) limited.push(sourceRow);
         cells[i] = { t: "n", v };
         result.counters.numbersConverted++;
       }
     }
+    if (limited.length) result.flags.push({ column, flag: "precisionLimited", cells: limited });
   }
   return { kind: "numberText", locale };
 }
@@ -167,10 +176,22 @@ function classify(ctx: Column) {
 
 function nativeFlags(ctx: Column) {
   const { data, column, i, result, grid } = ctx;
-  const reasons = new Set<"timeOfDay" | "fictitiousDate">();
+  const reasons = new Set<"timeOfDay" | "fictitiousDate" | "fractionalTimeText">();
   for (const { sourceRow, cells } of data) {
     const c = cells[i];
     if (c?.t !== "n" || !c.z) continue;
+    const mask = timeMask(c);
+    if (mask.includes(".") && result.decisions.ColumnFormats?.some((k) => k.Column === column)) {
+      const reason = "fractionalTimeText";
+      reasons.add(reason);
+      result.powerQueryOverrides.push({
+        column,
+        sourceRow,
+        reason,
+        m: { t: "s", v: display(c, result.decisions.Culture, true) },
+      });
+      continue;
+    }
     if (!grid.date1904 && c.z === "dd/mm/yyyy" && Math.floor(c.v) === 60) {
       const reason = "fictitiousDate";
       result.flags.push({ flag: reason, column, sourceRow });
@@ -181,7 +202,7 @@ function nativeFlags(ctx: Column) {
         reason,
         m: { t: "d", v: "1900-03-01" },
       });
-    } else if (/[hs]/iu.test(c.z) && !/\[[hms]+\]/iu.test(c.z) && c.v >= 0 && c.v < 1) {
+    } else if (c.v >= 0 && c.v < 1 && /^[hms:]+(?: AM\/PM)?$/u.test(mask)) {
       const reason = "timeOfDay";
       reasons.add(reason);
       result.powerQueryOverrides.push({
@@ -234,7 +255,20 @@ export function processColumn(context: Context, i: number, column: string) {
   result.profile[column] = describe(ctx);
   ctx.values = [];
   const { types, type } = classify(ctx);
-  if (type && type !== "time") result.decisions.Types.push({ Column: column, Type: type });
+  if (lock === "number" && type === "number") {
+    for (const { cells } of data) {
+      const c = cells[i];
+      if (c?.t === "n" && /^0{2,}$/u.test(c.z ?? "")) cells[i] = { t: "n", v: c.v };
+    }
+  }
+  if (type && type !== "time") {
+    const allow = type === "number" && lock === "number" && result.decisions.Source === "xlsx";
+    result.decisions.Types.push({
+      Column: column,
+      Type: type,
+      ...(allow ? { AllowLeadingZeros: true } : {}),
+    });
+  }
   if (types.has("text") && types.has("number")) {
     const numbers = data.filter(({ cells }) => cells[i]?.t === "n").length;
     result.flags.push({ column, flag: "mixedColumn", numbers, texts: ctx.values.length });
