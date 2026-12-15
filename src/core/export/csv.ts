@@ -7,7 +7,8 @@ import {
   type Separator,
   type Table,
 } from "../model";
-import { formatTime, isTimeFormat } from "../dates/time";
+import { clock24, formatTime, timeMask } from "../dates/time";
+import { formatDateTime } from "../display";
 
 function risky(text: string) {
   return /^[=+\-@＝＋－＠\t\r\n]/u.test(text) && !/^[+-]?\d[\d .,\u00a0\u202f]*$/u.test(text);
@@ -52,10 +53,23 @@ export function countPrefixes(output: Table) {
   return protectedCells(output).length;
 }
 
+function csvMask(format: string, value: number) {
+  const mask = clock24(format);
+  if (!mask.includes(".")) return mask;
+  const ms = Math.round(Math.abs(value) * 86400000);
+  if (ms % 10) return mask.replace(/\.0+$/u, ".000");
+  return ms % 100 ? mask.replace(/\.0$/u, ".00") : mask;
+}
+
 function field(cell: Cell, culture: Culture, protect: boolean) {
   if (!cell) return "";
+  if (cell.t === "d" && cell.z) {
+    const mask = csvMask(cell.z, cell.fraction ?? 0);
+    return formatDateTime(cell.v, mask, "en-US", cell.fraction);
+  }
   if (cell.t === "n") {
-    if (cell.z && isTimeFormat(cell.z)) return formatTime(cell.v, cell.z);
+    const mask = timeMask(cell);
+    if (mask) return formatTime(cell.v, csvMask(mask, cell.v), culture);
     const text = String(cell.v);
     return culture === "fr-FR" ? text.replace(".", ",") : text;
   }
@@ -78,7 +92,10 @@ export function exportCsv(
     if (cell?.t === "n" && !Number.isFinite(cell.v)) {
       throw new CleanerError("export", ["csv", output.columns[index] ?? String(index + 1)]);
     }
-    return quote(field(cell, decisions.Culture, protect), separator);
+    const text = field(cell, decisions.Culture, protect);
+    // A single column has no delimiter to distinguish a decimal comma on reimport.
+    const decimal = output.columns.length === 1 && /\d,\d+(?: [AP]M)?$/u.test(text);
+    return quote(text, decimal ? "," : separator);
   };
   const lines = [output.columns.map((v, i) => encode({ t: "s", v }, i)).join(separator)];
   for (const row of output.rows) lines.push(row.cells.map(encode).join(separator));
