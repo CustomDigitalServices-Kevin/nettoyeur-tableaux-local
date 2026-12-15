@@ -85,7 +85,9 @@ it("keeps irregular native columns untyped and handles a native and text date to
   expect(result.output.rows.length).toBe(3);
   expect(result.output.rows[1]?.cells[2]).toEqual({ t: "d", v: "2025-04-13" });
   expect(result.output.rows[1]?.cells[0]).toEqual(s("13/04/2025"));
-  expect(result.output.rows[1]?.cells[4]).toEqual(n(-1));
+  expect(result.output.rows[0]?.cells[4]).toEqual(s("01"));
+  expect(result.output.rows[1]?.cells[4]).toEqual(s("-1"));
+  expect(result.flags).toContainEqual({ column: "e", flag: "leadingZeros" });
 });
 
 it("formats calendar and numeric headers without changing the typed originals", () => {
