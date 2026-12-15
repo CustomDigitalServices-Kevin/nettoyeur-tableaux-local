@@ -72,6 +72,8 @@ export const fr = {
   confirm: "J'ai vérifié les lignes irrégulières et j'autorise les conversions.",
   suspended: "Les conversions de nombres et de dates sont suspendues jusqu'à votre confirmation.",
   codeColumn: "Code protégé",
+  leadingZeros:
+    "Zéros initiaux détectés. Les zéros sont supprimés si la conversion réussit. Choisissez Texte pour les conserver.",
   possibleCode: "Code possible. Choisissez le type texte si nécessaire.",
   mixedColumn: "Nombres et textes mélangés",
   conversionBlocked: "Conversion impossible",
@@ -88,6 +90,12 @@ export const fr = {
   codeWidths:
     "Plusieurs largeurs de code. Power Query ne rétablit pas les zéros initiaux des nombres.",
   timeOfDay: "Power Query associe l'heure seule au 31/12/1899.",
+  fractionalTimeText:
+    "Le script Power Query restitue les heures avec fractions de seconde en texte.",
+  mixedFormats:
+    "Plusieurs formats dans cette colonne. Power Query utilise son format par défaut. Vérifiez les valeurs affichées.",
+  ambiguousDuplicates:
+    "Cette colonne mélange des heures, des durées ou des nombres. Power Query arrêtera l'actualisation si le dédoublonnage supprime une ligne contenant un nombre.",
   invalidNumbers: "Valeurs non numériques",
   invalidDates: "Dates invalides",
   before1900: "Date antérieure au 1er janvier 1900. La colonne reste en texte.",
